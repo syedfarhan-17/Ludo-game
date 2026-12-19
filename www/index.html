@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07031a">
+<title>Samreen</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"></div>
+<div id="splash">
+  <img src="assets/splash-simple.webp" alt="Ludo Neon Arena">
+  <div class="splash-title">SAMREEN<br><span>LUDO</span></div>
+  <div class="splash-bar"><div></div></div>
+  <div class="splash-hint">Tap to start!</div>
+</div>
+
+<!-- MENU -->
+<section id="screen-menu" class="screen active">
+  <div class="profile-bar">
+    <button class="profile-chip" id="btn-profile">
+      <span class="avatar" id="menu-avatar">🦁</span>
+      <span class="profile-meta"><b id="menu-name">Farhan</b><small id="menu-level">Level 1 · Rookie</small></span>
+    </button>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="coins-pill" id="btn-lang" style="cursor:pointer;font-family:inherit">اردو</button>
+      <div class="coins-pill">🪙 <span id="menu-coins">1000</span></div>
+      <div class="coins-pill gem">💎 <span id="menu-gems">0</span></div>
+    </div>
+  </div>
+  <button class="league-strip" id="btn-league-strip" title="League dekho"></button>
+  <div class="logo">
+    <div class="logo-dice">⚄</div>
+    <h1>SAMREEN</h1>
+    <h2>LUDO</h2>
+    <p class="tagline">Online &nbsp;•&nbsp; Offline</p>
+  </div>
+  <img class="hero-art" src="assets/splash-simple.webp" alt="">
+  <div class="event-banner" id="event-banner">🎉 Daily Missions + Lucky Spin — earn coins daily!</div>
+  <div class="mode-cards">
+    <button class="mode-card mc-classic" data-modecard="classic"><span class="mc-icon">👑</span><b>Classic</b><small>4 tokens</small></button>
+    <button class="mode-card mc-quick" data-modecard="quick"><span class="mc-icon">⚡</span><b>Quick</b><small>2 tokens</small></button>
+    <button class="mode-card mc-master" data-modecard="master"><span class="mc-icon">🏆</span><b>Master</b><small>capture first</small></button>
+    <button class="mode-card mc-arrow" data-modecard="arrow"><span class="mc-icon">➡️</span><b>Arrow</b><small>+6 jump</small></button>
+  </div>
+  <div class="menu-btns">
+    <button class="big-btn pink" id="btn-vs-computer">🤖 &nbsp;Play vs Computer</button>
+    <button class="big-btn cyan" id="btn-pass-play">👨‍👩‍👧‍👦 &nbsp;Friends (one phone)</button>
+    <button class="big-btn green" id="btn-online">🌐 &nbsp;Online Room (code)</button>
+    <button class="big-btn cyan" id="btn-random">🎯 &nbsp;Random Match (online)</button>
+    <button class="big-btn pink hidden" id="btn-resume">▶️ &nbsp;Resume Game</button>
+    <button class="big-btn ghost" id="btn-tournament">🏟️ &nbsp;Tournament (entry 🪙300)</button>
+    <button class="big-btn ghost" id="btn-events">🎉 &nbsp;Events</button>
+    <button class="big-btn pink" id="btn-pass">🎫 &nbsp;Ludo Pass</button>
+    <button class="big-btn ghost" id="btn-rewards">🎡 &nbsp;Missions &amp; Lucky Spin</button>
+    <button class="big-btn ghost" id="btn-leaderboard">🏆 &nbsp;Ranking &amp; League</button>
+    <button class="big-btn ghost" id="btn-shop">🛒 &nbsp;Shop — Themes, Dice, Token, Bubble</button>
+    <button class="big-btn ghost" id="btn-collection">🎒 &nbsp;My Collection</button>
+    <button class="big-btn ghost" id="btn-friends">👥 &nbsp;Friends</button>
+    <button class="big-btn ghost" id="btn-how">📜 &nbsp;Rules</button>
+    <button class="big-btn ghost" id="btn-settings">⚙️ &nbsp;Settings</button>
+    <button class="big-btn ghost" id="btn-snakes">🐍 &nbsp;Snakes &amp; Ladders</button>
+    <button class="big-btn ghost" id="btn-domino">🁢 &nbsp;Domino</button>
+    <button class="big-btn ghost" id="btn-club">🏠 &nbsp;Adda Club</button>
+    <button class="big-btn ghost" id="btn-jackaroo">🃏 &nbsp;Jackaroo</button>
+    <button class="big-btn ghost" id="btn-carrom">🎯 &nbsp;Carrom</button>
+  </div>
+  <p class="foot">Farhan Edition ⚡</p>
+</section>
+
+<!-- SETUP (offline) -->
+<section id="screen-setup" class="screen">
+  <h2 class="screen-title" id="setup-title">Players</h2>
+  <div class="card">
+    <label class="lbl">How many players?</label>
+    <div class="seg" id="seg-count">
+      <button data-n="2" class="on">2</button><button data-n="3">3</button><button data-n="4">4</button>
+    </div>
+    <label class="lbl">Game mode</label>
+    <div class="seg" id="seg-mode">
+      <button data-mode="classic" class="on">👑 Classic · 4 tokens</button>
+      <button data-mode="quick">⚡ Quick · 2 tokens</button>
+      <button data-mode="team">🤝 Team 2v2</button>
+    </div>
+    <div id="difficulty-wrap">
+      <label class="lbl">Computer difficulty</label>
+      <div class="seg" id="seg-difficulty">
+        <button data-diff="easy">😊 Easy</button>
+        <button data-diff="normal" class="on">😎 Normal</button>
+        <button data-diff="hard">🔥 Hard</button>
+      </div>
+    </div>
+    <label class="lbl">Table (entry / prize)</label>
+    <div class="seg" id="seg-stakes">
+      <button data-stake="100" class="on">🥉 100 / 250</button>
+      <button data-stake="500">🥈 500 / 1250</button>
+      <button data-stake="2000">🥇 2000 / 5000</button>
+    </div>
+    <label class="lbl">Khaas mode</label>
+    <div class="seg" id="seg-rule">
+      <button data-rule="normal" class="on">Normal</button>
+      <button data-rule="master">👑 Master</button>
+      <button data-rule="arrow">➡️ Arrow</button>
+    </div>
+    <p class="hint" id="rule-hint">Master: pehle token maro, phir home jao. Arrow: teer wale khane se +6 jump!</p>
+    <div id="name-fields"></div>
+    <button class="big-btn pink" id="btn-start-offline">▶ &nbsp;Game Start Karo</button>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- ONLINE LOBBY -->
+<section id="screen-online" class="screen">
+  <h2 class="screen-title">🌐 Online Room</h2>
+  <div class="card" id="online-join-card">
+    <label class="lbl">Tumhara naam</label>
+    <input id="online-name" class="inp" maxlength="14" placeholder="Enter name">
+    <label class="lbl">Private table password (marzi hai, khali chhoro to sab aa sakte hain)</label>
+    <input id="room-password" class="inp" maxlength="20" placeholder="Password (optional)">
+    <button class="big-btn green" id="btn-create-room">➕ &nbsp;Naya Room Banao</button>
+    <div class="or">— ya —</div>
+    <label class="lbl">Friends ka room code</label>
+    <input id="online-code" class="inp code" maxlength="5" placeholder="ABC12" autocapitalize="characters">
+    <input id="join-password" class="inp" maxlength="20" placeholder="Room password (agar laga ho)">
+    <button class="big-btn cyan" id="btn-join-room">🚪 &nbsp;Room Join Karo</button>
+    <p class="hint" id="online-hint">Room bana kar code friendon ko bhej do. 2–4 players.</p>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+  <div class="card hidden" id="online-lobby-card">
+    <label class="lbl">Room code — friendon ko ye bhejo</label>
+    <div class="room-code" id="lobby-code">-----</div>
+    <div id="lobby-players"></div>
+    <label class="lbl">Game mode (host choose karega)</label>
+    <div class="seg" id="seg-online-mode">
+      <button data-mode="classic" class="on">👑 Classic</button>
+      <button data-mode="quick">⚡ Quick</button>
+      <button data-mode="team">🤝 Team 2v2</button>
+    </div>
+    <p class="hint" id="lobby-hint">Friendson ka intezar hai…</p>
+    <button class="big-btn pink hidden" id="btn-start-online">▶ &nbsp;Game Start Karo</button>
+    <button class="big-btn green" id="btn-whatsapp">💬 &nbsp;WhatsApp par friend ko bulao</button>
+    <button class="big-btn ghost" id="btn-leave-room">← Room Chhoro</button>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="screen-rules" class="screen">
+  <h2 class="screen-title">📜 Rules</h2>
+  <div class="card rules">
+    <p>🎲 <b>6</b> aye to token base se bahar niklegi.</p>
+    <p>⚔️ Dusri token wale khane par pohncho to wo <b>mar jayegi</b> aur base wapas jayegi.</p>
+    <p>⭐ <b>Star</b> aur rang wale start khane safe hain — wahan koi nahi mar sakta.</p>
+    <p>🔁 <b>6</b> ane, token marne ya token home pohnchane par <b>extra turn</b> milega.</p>
+    <p>🚫 Teen dafa lagatar 6 aye to turn zabt ho jayega.</p>
+    <p>🏠 Home mein ghusne for <b>exact number</b> chahiye.</p>
+    <p>🏆 Jo pehle apni <b>4 tokens</b> home pohnchaye, wohi wina!</p>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="screen-profile" class="screen">
+  <h2 class="screen-title">👤 My Profile</h2>
+  <div class="card">
+    <div class="profile-head">
+      <div class="avatar big" id="profile-avatar">🦁</div>
+      <div>
+        <div class="profile-name" id="profile-name-show">Farhan</div>
+        <div class="hint" id="profile-level">Level 1 · Rookie</div>
+        <div class="hint" id="profile-id">ID: LA-00000000</div>
+        <div class="coins-pill" style="margin-top:8px">🪙 <span id="profile-coins">1000</span> coins</div>
+      </div>
+    </div>
+    <div class="league-box" id="profile-league"></div>
+    <label class="lbl">Choose avatar</label>
+    <div class="avatar-row" id="avatar-row"></div>
+    <label class="big-btn cyan" for="photo-input" style="text-align:center;cursor:pointer">📷 &nbsp;Use Your Photo</label>
+    <input type="file" id="photo-input" accept="image/*" class="hidden">
+    <label class="lbl">Naam</label>
+    <input id="profile-name" class="inp" maxlength="14" placeholder="Enter name">
+    <button class="big-btn green" id="btn-save-profile">💾 &nbsp;Save</button>
+    <button class="big-btn cyan" id="btn-daily">🎁 &nbsp;Daily Bonus +200</button>
+    <div id="profile-extra"></div>
+    <div class="stats-grid" id="profile-stats"></div>
+    <label class="lbl">🎁 Gifts received</label>
+    <div id="gift-list"></div>
+    <p class="hint">Computer/Online match: entry 🪙100, win par 🪙250. Token marne par +10, token home pohnchane par +20.</p>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="screen-leaderboard" class="screen">
+  <h2 class="screen-title">🏆 Ranking &amp; League</h2>
+  <div class="card">
+    <div class="league-box" id="ranking-league"></div>
+    <div id="league-tiers"></div>
+    <label class="lbl">Is mobile ki leaderboard</label>
+    <div id="leaderboard-list"></div>
+    <p class="hint">League aur leaderboard abhi is mobile par hain (local). Global league aur poori duniya ki ranking online server live hone ke baad ayegi 🌍</p>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- SHOP: THEMES & DICE -->
+<section id="screen-shop" class="screen">
+  <h2 class="screen-title">🛒 Shop</h2>
+  <div class="card">
+    <div class="coins-pill" style="align-self:center">🪙 <span id="shop-coins">1000</span> coins</div>
+    <label class="lbl">Board theme</label>
+    <div id="theme-list"></div>
+    <label class="lbl">Dice design</label>
+    <div id="dice-list"></div>
+    <label class="lbl">Token (Token) design</label>
+    <div id="token-list"></div>
+    <label class="lbl">Chat bubble design</label>
+    <div id="bubble-list"></div>
+    <label class="lbl">Profile frame design</label>
+    <div id="frame-list"></div>
+    <p class="hint">Coins win kar earn, yahan kharch karo. Sab themes low-end mobile par bhi halke hain.</p>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- REWARDS: MISSIONS + SPIN -->
+<section id="screen-rewards" class="screen">
+  <h2 class="screen-title">🎡 Missions &amp; Spin</h2>
+  <div class="card">
+    <div class="coins-pill" style="align-self:center">🪙 <span id="rewards-coins">1000</span> coins</div>
+    <label class="lbl">Today's missions</label>
+    <div id="mission-list"></div>
+    <label class="lbl">Daily streak 🔥</label>
+    <div id="streak-box"></div>
+    <label class="lbl">Achievements 🏅</label>
+    <div id="badge-list"></div>
+    <label class="lbl">Lucky Spin — one free daily</label>
+    <div class="spin-wrap">
+      <div class="spin-pointer">▼</div>
+      <div id="spin-wheel"></div>
+      <button class="big-btn pink" id="btn-spin">🎡 &nbsp;Spin Now</button>
+      <p class="hint" id="spin-hint"></p>
+    </div>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- FRIENDS -->
+<section id="screen-friends" class="screen">
+  <h2 class="screen-title">👥 Friends</h2>
+  <div class="card">
+    <label class="lbl">Add a friend</label>
+    <div class="chat-send">
+      <input id="friend-name" class="inp" maxlength="14" placeholder="Friend's name">
+      <button id="btn-add-friend" class="roll-btn" style="padding:12px 18px;font-size:16px">Add</button>
+    </div>
+    <div id="friend-list"></div>
+    <p class="hint">Friends ko WhatsApp par bula sakte ho aur 🪙50 gift bhej sakte ho. Kon online hai, ye server lagne par nazar ayega.</p>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="screen-settings" class="screen">
+  <h2 class="screen-title">⚙️ Settings</h2>
+  <div class="card">
+    <div class="mission-row"><span style="font-size:28px">🔊</span>
+      <div class="m-meta"><b>Awaz</b><small>Dice aur token ki awazein</small></div>
+      <button class="shop-buy" id="set-sound">ON</button></div>
+    <div class="mission-row"><span style="font-size:28px">📳</span>
+      <div class="m-meta"><b>Vibration</b><small>6 aur token marne par kaanpay</small></div>
+      <button class="shop-buy" id="set-vibrate">ON</button></div>
+    <div class="mission-row"><span style="font-size:28px">⏰</span>
+      <div class="m-meta"><b>Turn Timer</b><small>30 second ki patti</small></div>
+      <button class="shop-buy" id="set-timer">ON</button></div>
+    <button class="big-btn cyan" id="btn-tutorial">🎓 &nbsp;Tutorial Dobara Dekho</button>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- SNAKES & LADDERS -->
+<section id="screen-snakes" class="screen">
+  <h2 class="screen-title">🐍 Snakes &amp; Ladders</h2>
+  <div id="snakes-board"></div>
+  <div id="snakes-msg" class="hint" style="font-size:17px;font-weight:800;color:#fff">Tum Pink ho, Computer Cyan hai. Pehle 100 par pohncho!</div>
+  <div class="dice-row">
+    <div id="snakes-dice" class="dice"><div class="pips"></div></div>
+    <button id="btn-snakes-roll" class="roll-btn">🎲 ROLL DICE</button>
+  </div>
+  <button class="big-btn ghost" data-back>← Back</button>
+</section>
+
+<!-- CLUB / ADDA -->
+<section id="screen-club" class="screen">
+  <h2 class="screen-title">🏠 Adda Club</h2>
+  <div class="card">
+    <label class="lbl">Apna club banao ya friend ke club mein ghuso</label>
+    <input id="club-name" class="inp" maxlength="24" placeholder="Club ka naam (masalan Farhan Adda)">
+    <button class="big-btn green" id="btn-club-join">Club Mein Ghuso</button>
+    <div id="club-messages" class="chat-messages" style="max-height:300px"></div>
+    <div class="chat-input-row">
+      <input id="club-input" class="inp" maxlength="200" placeholder="Adda mein baat karo…">
+      <button id="btn-club-send" class="chat-send">➤</button>
+    </div>
+    <p class="hint">Server live hone par poori duniya ke friend isi Adda mein baat karenge. Abhi messages is mobile par save hote hain.</p>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- DOMINO -->
+<section id="screen-domino" class="screen">
+  <h2 class="screen-title">🁢 Domino</h2>
+  <div class="card">
+    <div id="domino-msg" class="hint" style="font-size:16px;font-weight:800;color:#fff">Play vs Computer domino — apni tile ke number ko sire se milao!</div>
+    <div class="lbl">Board (dono sire)</div>
+    <div id="domino-board"></div>
+    <div class="lbl">Your tiles (tap karo)</div>
+    <div id="domino-hand"></div>
+    <button class="big-btn cyan" id="btn-domino-draw">🁢 Tile Uthao / Pass</button>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="screen-events" class="screen">
+  <h2 class="screen-title">🎉 Events</h2>
+  <div class="card">
+    <div id="events-list"></div>
+    <p class="hint">Saare daily ke prize aik jagah — missions, streak, lucky spin aur tournament.</p>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section id="screen-collection" class="screen">
+  <h2 class="screen-title">📚 My Collection</h2>
+  <div class="card">
+    <div id="collection-list"></div>
+    <button class="big-btn cyan" id="btn-collection-shop">🛒 &nbsp;Shop se aur khareedo</button>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- JACKAROO -->
+<section id="screen-jackaroo" class="screen">
+  <h2 class="screen-title">🃏 Jackaroo</h2>
+  <div class="card">
+    <p class="hint" style="font-size:15px">Tum + Computer friend (team) banam 2 Computer dushman. Card tap karo, phir token tap karo. A/K se token bahar, J se jagah badlo, 7 se 7 qadam.</p>
+    <div id="jack-msg" class="hint" style="font-size:16px;font-weight:800;color:#1c2b3a">Start!</div>
+    <div id="jack-board"></div>
+    <label class="lbl">Your cards</label>
+    <div id="jack-hand"></div>
+    <button class="big-btn pink" id="btn-jack-start">🃏 &nbsp;Start New Match</button>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- CARROM -->
+<section id="screen-carrom" class="screen">
+  <h2 class="screen-title">🎯 Carrom</h2>
+  <div class="card">
+    <p class="hint" style="font-size:15px">Aim (slider) set karo, taqat chuno, striker maro. Safed token = 10, kaali = 20, laal rani = 50. 6 tokens pocket karo to win!</p>
+    <div id="carrom-msg" class="hint" style="font-size:16px;font-weight:800;color:#1c2b3a">Score: 0 · Pocket: 0/6</div>
+    <canvas id="carrom-canvas" width="640" height="640" style="width:100%;border-radius:16px;background:#f3d9a4"></canvas>
+    <label class="lbl">Aim ← →</label>
+    <input type="range" id="carrom-aim" min="-40" max="40" value="0" style="width:100%">
+    <label class="lbl">Power</label>
+    <input type="range" id="carrom-power" min="30" max="100" value="70" style="width:100%">
+    <button class="big-btn pink" id="btn-carrom-shoot">🎯 &nbsp;Shoot Striker</button>
+    <button class="big-btn cyan" id="btn-carrom-reset">🔄 &nbsp;New Board</button>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- LUDO PASS -->
+<section id="screen-pass" class="screen">
+  <h2 class="screen-title">🎫 Ludo Pass — Season 1</h2>
+  <div class="card">
+    <div id="pass-head"></div>
+    <div class="pass-bar"><div id="pass-fill"></div></div>
+    <p class="hint">Match play aur win, XP barhao, prize kholo. Free prize sab for hain. Premium prize abhi band hain — Farhan faisla karega ke kia paisay se hoga aur kia free.</p>
+    <div id="pass-list"></div>
+    <label class="lbl">🎁 Gift Shop — friend ko tohfa bhejo</label>
+    <div id="gift-shop"></div>
+    <button class="big-btn ghost" data-back>← Back</button>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="screen-game" class="screen">
+  <div class="game-top">
+    <button class="icon-btn" id="btn-quit">✕</button>
+    <div class="game-title">SAMREEN <span>LUDO</span></div>
+    <button class="icon-btn" id="btn-sound">🔊</button>
+    <button class="icon-btn chat-btn" id="btn-chat">💬<span id="chat-badge" class="hidden"></span></button>
+  </div>
+  <div id="chat-panel" class="hidden">
+    <div class="chat-head"><b>💬 Chat</b><button class="icon-btn" id="btn-chat-close">✕</button></div>
+    <div id="chat-messages"></div>
+    <div class="chat-quick" id="chat-quick"></div>
+    <div class="chat-send">
+      <input id="chat-input" class="inp" maxlength="80" placeholder="Type a message…">
+      <button id="btn-voice" class="roll-btn" style="padding:12px 16px;font-size:18px" title="Voice note">🎤</button>
+      <button id="btn-chat-send" class="roll-btn" style="padding:12px 18px;font-size:16px">Send</button>
+    </div>
+  </div>
+  <div id="players-bar"></div>
+  <div id="board-wrap">
+    <div id="board"></div>
+    <div id="tokens"></div>
+  </div>
+  <div id="emote-float" class="hidden"></div>
+  <div id="turn-msg">—</div>
+  <div id="timer-wrap" class="hidden"><div id="timer-bar"></div></div>
+  <div class="magic-row">
+    <button class="magic-btn" id="btn-shield">🛡️ Shield <span id="shield-count">0</span></button>
+    <button class="magic-btn" id="btn-magic-dice">🎲 Magic 6 <span id="magic-count">0</span></button>
+  </div>
+  <div class="dice-row">
+    <div id="dice" class="dice"><div class="pips"></div></div>
+    <button id="btn-roll" class="roll-btn">🎲 ROLL DICE</button>
+  </div>
+  <div class="star-bottom">
+    <button class="star-btn" id="btn-emoji">😀 EMOJI</button>
+    <button class="star-btn" id="btn-undo">↩️ UNDO</button>
+    <button class="star-btn" id="btn-chat2">💬 CHAT</button>
+  </div>
+</section>
+
+<!-- WIN -->
+<div id="win-overlay" class="hidden">
+  <div class="win-card">
+    <div class="trophy">🏆</div>
+    <h2 id="win-name">Winner!</h2>
+    <p id="win-sub">Congratulations!</p>
+    <button class="big-btn green" id="btn-share-card">📸 &nbsp;Win Ka Card Share Karo</button>
+    <button class="big-btn pink" id="btn-rematch">🔁 &nbsp;Dobara Play</button>
+    <button class="big-btn ghost" id="btn-win-menu">Menu</button>
+  </div>
+  <div id="confetti"></div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<!-- TUTORIAL -->
+<div id="tutorial" class="hidden">
+  <div class="win-card" style="max-width:420px">
+    <div class="trophy" id="tut-icon">🎲</div>
+    <h2 id="tut-title">Khush Amdeed!</h2>
+    <p id="tut-text"></p>
+    <div id="tut-dots" style="letter-spacing:6px;color:#ffd600"></div>
+    <button class="big-btn pink" id="btn-tut-next">Agay →</button>
+    <button class="big-btn ghost" id="btn-tut-skip">Skip karo</button>
+  </div>
+</div>
+
+<nav id="bottom-nav">
+  <button data-nav="home"><span>🏠</span>Home</button>
+  <button data-nav="friends"><span>👥</span>Friends</button>
+  <button data-nav="leaderboard"><span>🏆</span>Rank</button>
+  <button data-nav="shop"><span>🎨</span>Shop</button>
+  <button data-nav="profile"><span>👤</span>Profile</button>
+</nav>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
