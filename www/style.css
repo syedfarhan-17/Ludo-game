@@ -1950,3 +1950,12 @@ body.low-end .lobby-page.page-in-left,body.low-end .lobby-page.page-in-right{ani
 .hero-token.ht-lavender{left:4%;bottom:0;animation-delay:1.4s}
 .hero-token.ht-butter{right:4%;bottom:0;animation-delay:2.1s}
 body.low-end .hero-token{animation:none}
+
+/* ===== v5.16 shop 3D token models ===== */
+.model-swatch{display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(145deg,#ffe3f0,#f3d6e7)!important;font-size:15px;line-height:1.25;text-align:center}
+.model-swatch img{height:52px;width:auto;max-width:52px;object-fit:contain;
+  filter:drop-shadow(0 4px 4px rgba(120,40,90,.4))}
+.token.token-model{width:7.4%!important;aspect-ratio:.72!important;
+  background-size:contain!important;background-repeat:no-repeat!important;
+  background-position:center bottom!important}
