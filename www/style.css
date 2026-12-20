@@ -1834,3 +1834,64 @@ body.low-end .play-main,body.low-end .big-btn{box-shadow:0 6px 0 rgba(120,70,110
 body.low-end #board{box-shadow:0 8px 18px rgba(120,60,110,.35)!important}
 body.low-end .token{filter:drop-shadow(0 3px 3px rgba(90,40,80,.45))}
 body.low-end .token.movable{animation:none!important;outline:3px solid #ffd600;outline-offset:-2px}
+
+/* ===== v5.9 No-scroll lobby fix =====
+   Root cause: body{padding-bottom:60px} + #screen-menu{height:100dvh}
+   made the document taller than the screen, so every tap/focus could
+   scroll the page down. Now the document itself never scrolls:
+   lobby is locked to one screen, long screens scroll internally. */
+html,body{height:100dvh;max-height:100dvh;overflow:hidden!important;
+  overscroll-behavior:none!important;position:fixed;inset:0;width:100%}
+body{padding-bottom:0!important}
+button{touch-action:manipulation}
+.screen.active{height:100dvh;max-height:100dvh;min-height:0;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;padding-bottom:84px;scrollbar-width:none}
+.screen.active::-webkit-scrollbar{display:none}
+#screen-menu.active{overflow:hidden!important;padding-bottom:62px;touch-action:none}
+#screen-menu .lobby-page{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}
+#screen-menu .board-space{flex:1 1 0;min-height:0}
+#screen-menu .hero-board-mini{max-height:100%}
+#screen-menu .logo,#screen-menu .mode-cards,#screen-menu .menu-btns,
+#screen-menu .games-grid,#screen-menu .extras-grid{flex:none}
+#screen-menu .games-grid{flex:1 1 0;min-height:0;align-content:stretch}
+#screen-menu .game-card{min-height:0;justify-content:center}
+#screen-menu .foot{display:none}
+@media (max-height:760px){
+  #screen-menu .logo-crown{width:42px;margin-bottom:-12px}
+  #screen-menu .logo h1{font-size:clamp(36px,11vw,48px)}
+  #screen-menu .logo h2{font-size:clamp(20px,6vw,27px)}
+  #screen-menu .tagline{display:none}
+  #screen-menu .mode-card .mc-icon{width:50px;height:50px;font-size:23px}
+  #screen-menu .play-main{font-size:27px!important;padding:11px 14px!important}
+  #screen-menu .play-circle{width:38px;height:38px;font-size:16px}
+  #screen-menu .win-line{font-size:12px}
+  #screen-menu .game-card .gc-icon{font-size:25px}
+  #screen-menu .game-card b{font-size:13.5px}
+  #screen-menu .game-card small{font-size:9px}
+  #screen-menu .extras-grid{gap:5px;padding-top:6px}
+  #screen-menu .duo-row .big-btn{padding:9px 3px!important}
+  #screen-menu .trio-btn{font-size:16px;padding:6px 2px 5px}
+  #screen-menu .trio-btn small{display:none}
+  #screen-menu .extras-grid #btn-random{padding:9px 8px!important}
+  #screen-menu .extras-grid .more-grid .big-btn{padding:8px 2px!important;font-size:10.5px!important}
+}
+@media (max-height:640px){
+  #screen-menu{padding-top:calc(4px + env(safe-area-inset-top))}
+  #screen-menu .profile-chip .avatar{width:30px;height:30px;font-size:17px}
+  #screen-menu .logo-crown{display:none}
+  #screen-menu .logo h1{font-size:34px}
+  #screen-menu .logo h2{font-size:19px;padding:0 22px 2px}
+  #screen-menu .bubble-btn{width:36px;height:36px;font-size:16px}
+  #screen-menu .mode-card .mc-icon{width:44px;height:44px;font-size:20px}
+  #screen-menu .mode-card b{font-size:11px}
+  #screen-menu .mode-card small{display:none}
+  #screen-menu .play-main{font-size:23px!important;padding:9px 12px!important;letter-spacing:5px}
+  #screen-menu .play-circle{width:32px;height:32px;font-size:14px}
+  #screen-menu .win-line{display:none}
+  #screen-menu .games-logo h1{font-size:32px}
+  #screen-menu .game-card{padding:7px 4px 6px;border-radius:17px}
+  #screen-menu .game-card .gc-icon{font-size:20px}
+  #screen-menu .game-card small{display:none}
+  #screen-menu .lobby-dots{padding-top:3px}
+}
