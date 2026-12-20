@@ -98,13 +98,13 @@
       <button data-stake="500">🥈 500 / 1250</button>
       <button data-stake="2000">🥇 2000 / 5000</button>
     </div>
-    <label class="lbl">Khaas mode</label>
+    <label class="lbl">Special mode</label>
     <div class="seg" id="seg-rule">
       <button data-rule="normal" class="on">Normal</button>
       <button data-rule="master">👑 Master</button>
       <button data-rule="arrow">➡️ Arrow</button>
     </div>
-    <p class="hint" id="rule-hint">Master: pehle token maro, phir home jao. Arrow: teer wale khane se +6 jump!</p>
+    <p class="hint" id="rule-hint">Master: capture a token first, then go home. Arrow: land on an arrow cell for a +6 jump!</p>
     <div id="name-fields"></div>
     <button class="big-btn pink" id="btn-start-offline">▶ &nbsp;Game Start Karo</button>
     <button class="big-btn ghost" data-back>← Back</button>
@@ -115,32 +115,32 @@
 <section id="screen-online" class="screen">
   <h2 class="screen-title">🌐 Online Room</h2>
   <div class="card" id="online-join-card">
-    <label class="lbl">Tumhara naam</label>
+    <label class="lbl">Your name</label>
     <input id="online-name" class="inp" maxlength="14" placeholder="Enter name">
-    <label class="lbl">Private table password (marzi hai, khali chhoro to sab aa sakte hain)</label>
+    <label class="lbl">Private table password (optional — leave empty and anyone can join)</label>
     <input id="room-password" class="inp" maxlength="20" placeholder="Password (optional)">
     <button class="big-btn green" id="btn-create-room">➕ &nbsp;Naya Room Banao</button>
     <div class="or">— ya —</div>
-    <label class="lbl">Friends ka room code</label>
+    <label class="lbl">Friend's room code</label>
     <input id="online-code" class="inp code" maxlength="5" placeholder="ABC12" autocapitalize="characters">
     <input id="join-password" class="inp" maxlength="20" placeholder="Room password (agar laga ho)">
     <button class="big-btn cyan" id="btn-join-room">🚪 &nbsp;Room Join Karo</button>
-    <p class="hint" id="online-hint">Room bana kar code friendon ko bhej do. 2–4 players.</p>
+    <p class="hint" id="online-hint">Create a room and send the code to your friends. 2–4 players.</p>
     <button class="big-btn ghost" data-back>← Back</button>
   </div>
   <div class="card hidden" id="online-lobby-card">
-    <label class="lbl">Room code — friendon ko ye bhejo</label>
+    <label class="lbl">Room code — send this to your friends</label>
     <div class="room-code" id="lobby-code">-----</div>
     <div id="lobby-players"></div>
-    <label class="lbl">Game mode (host choose karega)</label>
+    <label class="lbl">Game mode (host chooses)</label>
     <div class="seg" id="seg-online-mode">
       <button data-mode="classic" class="on">👑 Classic</button>
       <button data-mode="quick">⚡ Quick</button>
       <button data-mode="team">🤝 Team 2v2</button>
     </div>
-    <p class="hint" id="lobby-hint">Friendson ka intezar hai…</p>
+    <p class="hint" id="lobby-hint">Waiting for friends…</p>
     <button class="big-btn pink hidden" id="btn-start-online">▶ &nbsp;Game Start Karo</button>
-    <button class="big-btn green" id="btn-whatsapp">💬 &nbsp;WhatsApp par friend ko bulao</button>
+    <button class="big-btn green" id="btn-whatsapp">💬 &nbsp;Invite a friend on WhatsApp</button>
     <button class="big-btn ghost" id="btn-leave-room">← Room Chhoro</button>
   </div>
 </section>
@@ -149,13 +149,13 @@
 <section id="screen-rules" class="screen">
   <h2 class="screen-title">📜 Rules</h2>
   <div class="card rules">
-    <p>🎲 <b>6</b> aye to token base se bahar niklegi.</p>
-    <p>⚔️ Dusri token wale khane par pohncho to wo <b>mar jayegi</b> aur base wapas jayegi.</p>
-    <p>⭐ <b>Star</b> aur rang wale start khane safe hain — wahan koi nahi mar sakta.</p>
-    <p>🔁 <b>6</b> ane, token marne ya token home pohnchane par <b>extra turn</b> milega.</p>
+    <p>🎲 Roll a <b>6</b> to bring a token out of base.</p>
+    <p>⚔️ Land on an opponent's token and it gets <b>captured</b> back to base.</p>
+    <p>⭐ <b>Star</b> cells and coloured start cells are safe — nobody can capture you there.</p>
+    <p>🔁 Rolling a <b>6</b>, capturing, or getting a token home gives an <b>extra turn</b>.</p>
     <p>🚫 Teen dafa lagatar 6 aye to turn zabt ho jayega.</p>
-    <p>🏠 Home mein ghusne for <b>exact number</b> chahiye.</p>
-    <p>🏆 Jo pehle apni <b>4 tokens</b> home pohnchaye, wohi wina!</p>
+    <p>🏠 You need the <b>exact number</b> to enter home.</p>
+    <p>🏆 First to get all <b>4 tokens</b> home wins!</p>
     <button class="big-btn ghost" data-back>← Back</button>
   </div>
 </section>
@@ -178,7 +178,7 @@
     <div class="avatar-row" id="avatar-row"></div>
     <label class="big-btn cyan" for="photo-input" style="text-align:center;cursor:pointer">📷 &nbsp;Use Your Photo</label>
     <input type="file" id="photo-input" accept="image/*" class="hidden">
-    <label class="lbl">Naam</label>
+    <label class="lbl">Name</label>
     <input id="profile-name" class="inp" maxlength="14" placeholder="Enter name">
     <button class="big-btn green" id="btn-save-profile">💾 &nbsp;Save</button>
     <button class="big-btn cyan" id="btn-daily">🎁 &nbsp;Daily Bonus +200</button>
@@ -186,7 +186,7 @@
     <div class="stats-grid" id="profile-stats"></div>
     <label class="lbl">🎁 Gifts received</label>
     <div id="gift-list"></div>
-    <p class="hint">Computer/Online match: entry 🪙100, win par 🪙250. Token marne par +10, token home pohnchane par +20.</p>
+    <p class="hint">Computer/Online match: entry 🪙100, win 🪙250. Capture +10, token home +20.</p>
     <button class="big-btn ghost" data-back>← Back</button>
   </div>
 </section>
@@ -197,9 +197,9 @@
   <div class="card">
     <div class="league-box" id="ranking-league"></div>
     <div id="league-tiers"></div>
-    <label class="lbl">Is mobile ki leaderboard</label>
+    <label class="lbl">Leaderboard on this phone</label>
     <div id="leaderboard-list"></div>
-    <p class="hint">League aur leaderboard abhi is mobile par hain (local). Global league aur poori duniya ki ranking online server live hone ke baad ayegi 🌍</p>
+    <p class="hint">Your league is on this phone; the global leaderboard is live online 🌍</p>
     <button class="big-btn ghost" data-back>← Back</button>
   </div>
 </section>
@@ -219,7 +219,7 @@
     <div id="bubble-list"></div>
     <label class="lbl">Profile frame design</label>
     <div id="frame-list"></div>
-    <p class="hint">Coins win kar earn, yahan kharch karo. Sab themes low-end mobile par bhi halke hain.</p>
+    <p class="hint">Earn coins by winning, spend them here. Every theme stays light on low-end phones.</p>
     <button class="big-btn ghost" data-back>← Back</button>
   </div>
 </section>
@@ -256,7 +256,7 @@
       <button id="btn-add-friend" class="roll-btn" style="padding:12px 18px;font-size:16px">Add</button>
     </div>
     <div id="friend-list"></div>
-    <p class="hint">Friends ko WhatsApp par bula sakte ho aur 🪙50 gift bhej sakte ho. Kon online hai, ye server lagne par nazar ayega.</p>
+    <p class="hint">Invite friends on WhatsApp and send 🪙50 gifts. Online friends show a green dot.</p>
     <button class="big-btn ghost" data-back>← Back</button>
   </div>
 </section>
@@ -266,13 +266,13 @@
   <h2 class="screen-title">⚙️ Settings</h2>
   <div class="card">
     <div class="mission-row"><span style="font-size:28px">🔊</span>
-      <div class="m-meta"><b>Awaz</b><small>Dice aur token ki awazein</small></div>
+      <div class="m-meta"><b>Sound</b><small>Dice and token sounds</small></div>
       <button class="shop-buy" id="set-sound">ON</button></div>
     <div class="mission-row"><span style="font-size:28px">📳</span>
-      <div class="m-meta"><b>Vibration</b><small>6 aur token marne par kaanpay</small></div>
+      <div class="m-meta"><b>Vibration</b><small>Vibrates on a 6 and on capture</small></div>
       <button class="shop-buy" id="set-vibrate">ON</button></div>
     <div class="mission-row"><span style="font-size:28px">⏰</span>
-      <div class="m-meta"><b>Turn Timer</b><small>30 second ki patti</small></div>
+      <div class="m-meta"><b>Turn Timer</b><small>30-second turn bar</small></div>
       <button class="shop-buy" id="set-timer">ON</button></div>
     <button class="big-btn cyan" id="btn-tutorial">🎓 &nbsp;Tutorial Dobara Dekho</button>
     <button class="big-btn ghost" data-back>← Back</button>
@@ -283,7 +283,7 @@
 <section id="screen-snakes" class="screen">
   <h2 class="screen-title">🐍 Snakes &amp; Ladders</h2>
   <div id="snakes-board"></div>
-  <div id="snakes-msg" class="hint" style="font-size:17px;font-weight:800;color:#fff">Tum Pink ho, Computer Cyan hai. Pehle 100 par pohncho!</div>
+  <div id="snakes-msg" class="hint" style="font-size:17px;font-weight:800;color:#fff">You are Pink, Computer is Cyan. First to 100 wins!</div>
   <div class="dice-row">
     <div id="snakes-dice" class="dice"><div class="pips"></div></div>
     <button id="btn-snakes-roll" class="roll-btn">🎲 ROLL DICE</button>
@@ -295,15 +295,15 @@
 <section id="screen-club" class="screen">
   <h2 class="screen-title">🏠 Adda Club</h2>
   <div class="card">
-    <label class="lbl">Apna club banao ya friend ke club mein ghuso</label>
-    <input id="club-name" class="inp" maxlength="24" placeholder="Club ka naam (masalan Farhan Adda)">
+    <label class="lbl">Create your club or join a friend's club</label>
+    <input id="club-name" class="inp" maxlength="24" placeholder="Club name (e.g. Farhan Adda)">
     <button class="big-btn green" id="btn-club-join">Club Mein Ghuso</button>
     <div id="club-messages" class="chat-messages" style="max-height:300px"></div>
     <div class="chat-input-row">
-      <input id="club-input" class="inp" maxlength="200" placeholder="Adda mein baat karo…">
+      <input id="club-input" class="inp" maxlength="200" placeholder="Chat in the club…">
       <button id="btn-club-send" class="chat-send">➤</button>
     </div>
-    <p class="hint">Server live hone par poori duniya ke friend isi Adda mein baat karenge. Abhi messages is mobile par save hote hain.</p>
+    <p class="hint">Club chat is live — friends anywhere can talk here.</p>
     <button class="big-btn ghost" data-back>← Back</button>
   </div>
 </section>
@@ -312,10 +312,10 @@
 <section id="screen-domino" class="screen">
   <h2 class="screen-title">🁢 Domino</h2>
   <div class="card">
-    <div id="domino-msg" class="hint" style="font-size:16px;font-weight:800;color:#fff">Play vs Computer domino — apni tile ke number ko sire se milao!</div>
+    <div id="domino-msg" class="hint" style="font-size:16px;font-weight:800;color:#fff">Play domino vs Computer — match your tile number to either end!</div>
     <div class="lbl">Board (dono sire)</div>
     <div id="domino-board"></div>
-    <div class="lbl">Your tiles (tap karo)</div>
+    <div class="lbl">Your tiles (tap one)</div>
     <div id="domino-hand"></div>
     <button class="big-btn cyan" id="btn-domino-draw">🁢 Tile Uthao / Pass</button>
     <button class="big-btn ghost" data-back>← Back</button>
@@ -327,7 +327,7 @@
   <h2 class="screen-title">🎉 Events</h2>
   <div class="card">
     <div id="events-list"></div>
-    <p class="hint">Saare daily ke prize aik jagah — missions, streak, lucky spin aur tournament.</p>
+    <p class="hint">All daily prizes in one place — missions, streak, lucky spin and tournament.</p>
     <button class="big-btn ghost" data-back>← Back</button>
   </div>
 </section>
@@ -337,7 +337,7 @@
   <h2 class="screen-title">📚 My Collection</h2>
   <div class="card">
     <div id="collection-list"></div>
-    <button class="big-btn cyan" id="btn-collection-shop">🛒 &nbsp;Shop se aur khareedo</button>
+    <button class="big-btn cyan" id="btn-collection-shop">🛒 &nbsp;Buy more from the Shop</button>
     <button class="big-btn ghost" data-back>← Back</button>
   </div>
 </section>
@@ -346,7 +346,7 @@
 <section id="screen-jackaroo" class="screen">
   <h2 class="screen-title">🃏 Jackaroo</h2>
   <div class="card">
-    <p class="hint" style="font-size:15px">Tum + Computer friend (team) banam 2 Computer dushman. Card tap karo, phir token tap karo. A/K se token bahar, J se jagah badlo, 7 se 7 qadam.</p>
+    <p class="hint" style="font-size:15px">You + a Computer partner vs 2 Computer opponents. Tap a card, then a token. A/K brings a token out, J swaps places, 7 moves 7 steps.</p>
     <div id="jack-msg" class="hint" style="font-size:16px;font-weight:800;color:#1c2b3a">Start!</div>
     <div id="jack-board"></div>
     <label class="lbl">Your cards</label>
@@ -360,7 +360,7 @@
 <section id="screen-carrom" class="screen">
   <h2 class="screen-title">🎯 Carrom</h2>
   <div class="card">
-    <p class="hint" style="font-size:15px">Aim (slider) set karo, taqat chuno, striker maro. Safed token = 10, kaali = 20, laal rani = 50. 6 tokens pocket karo to win!</p>
+    <p class="hint" style="font-size:15px">Set the aim slider, choose power, strike! White = 10, black = 20, red queen = 50. Pocket 6 to win!</p>
     <div id="carrom-msg" class="hint" style="font-size:16px;font-weight:800;color:#1c2b3a">Score: 0 · Pocket: 0/6</div>
     <canvas id="carrom-canvas" width="640" height="640" style="width:100%;border-radius:16px;background:#f3d9a4"></canvas>
     <label class="lbl">Aim ← →</label>
@@ -379,9 +379,9 @@
   <div class="card">
     <div id="pass-head"></div>
     <div class="pass-bar"><div id="pass-fill"></div></div>
-    <p class="hint">Match play aur win, XP barhao, prize kholo. Free prize sab for hain. Premium prize abhi band hain — Farhan faisla karega ke kia paisay se hoga aur kia free.</p>
+    <p class="hint">Play and win matches, earn XP, unlock prizes. Free prizes are open for everyone. Premium prizes are locked for now.</p>
     <div id="pass-list"></div>
-    <label class="lbl">🎁 Gift Shop — friend ko tohfa bhejo</label>
+    <label class="lbl">🎁 Gift Shop — send a gift to a friend</label>
     <div id="gift-shop"></div>
     <button class="big-btn ghost" data-back>← Back</button>
   </div>
@@ -451,7 +451,7 @@
     <p id="tut-text"></p>
     <div id="tut-dots" style="letter-spacing:6px;color:#ffd600"></div>
     <button class="big-btn pink" id="btn-tut-next">Agay →</button>
-    <button class="big-btn ghost" id="btn-tut-skip">Skip karo</button>
+    <button class="big-btn ghost" id="btn-tut-skip">Skip</button>
   </div>
 </div>
 
