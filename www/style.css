@@ -1907,3 +1907,19 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #bg,.board-space::before,.hero-color-icons,.crystal-dice,.logo,.board-space img{pointer-events:none!important}
 #screen-menu button,#bottom-nav button{position:relative;z-index:10;pointer-events:auto!important}
 #bottom-nav{z-index:60}
+
+/* ===== v5.13 click fix: transform slider khatam =====
+   Lobby pages ab display none/block se switch hote hain, container
+   par koi transform nahi (MuMu WebView hit-testing fix). */
+#lobby-viewport{overflow:hidden!important;width:100%}
+#lobby-track{display:block!important;width:100%!important;min-width:0!important;
+  height:100%;transform:none!important;transition:none!important;flex:none!important}
+#screen-menu .lobby-page{display:none!important;width:100%!important;max-width:100%!important;
+  flex:none!important;height:100%;min-height:0;overflow:hidden;flex-direction:column}
+#screen-menu .lobby-page.page-on{display:flex!important}
+@keyframes pageInLeft{from{opacity:.35;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes pageInRight{from{opacity:.35;transform:translateX(-46px)}to{opacity:1;transform:none}}
+.lobby-page.page-in-left{animation:pageInLeft .32s ease both}
+.lobby-page.page-in-right{animation:pageInRight .32s ease both}
+body.low-end .lobby-page.page-in-left,body.low-end .lobby-page.page-in-right{animation:none}
+.lobby-arrow{position:fixed!important;top:50%!important;z-index:46!important}
