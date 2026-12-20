@@ -1066,3 +1066,70 @@ body.low-end .hero-board{transform:none}
 body.low-end #bg{background:
   linear-gradient(180deg,rgba(255,227,240,.55),rgba(255,183,213,.45)),
   url('assets/lobby-bg.webp') center/cover no-repeat}
+
+/* ===== v5.0 Rich Board + 3D Pawn Gatiyan (Farhan: picture jaisa rich look) ===== */
+/* Asal match board: luxury gold-frame marble board image hi board surface hai,
+   CSS grid sirf alignment ke liye transparent hai, tokens picture ke cells par mapped hain */
+#board-wrap{max-width:580px;filter:drop-shadow(0 30px 34px rgba(150,20,80,.5))}
+#board{
+  background:url('assets/board-rich.webp') center/100% 100% no-repeat!important;
+  border:none!important;border-radius:14px;padding:0!important;
+  box-shadow:0 18px 40px rgba(120,60,0,.45),0 0 0 3px rgba(255,215,130,.85),0 0 44px rgba(255,180,60,.55)!important;
+  animation:none!important;
+}
+#board .cell,#board .cell.track,#board .cell.yard-pink,#board .cell.yard-green,
+#board .cell.yard-yellow,#board .cell.yard-cyan,#board .cell.home-pink,#board .cell.home-green,
+#board .cell.home-yellow,#board .cell.home-cyan,#board .cell.start-pink,#board .cell.start-green,
+#board .cell.start-yellow,#board .cell.start-cyan,#board .cell.center{
+  background:transparent!important;border:none!important;box-shadow:none!important;color:transparent!important;
+}
+#board .yard-box,#board .yard-slot,#board .board-center{display:none!important}
+/* Gatiyan: asal glossy 3D pawn tasveer (gold base ring ke sath), base cell par baithta hai */
+.token{
+  width:5.9%;aspect-ratio:159/260;border:none!important;border-radius:0!important;
+  background-size:contain;background-repeat:no-repeat;background-position:center bottom;
+  transform:translate(-50%,-82%);
+  box-shadow:none!important;
+  filter:drop-shadow(0 6px 5px rgba(60,20,0,.55));
+  transition:left .18s ease,top .18s ease;
+  z-index:4;
+}
+.token-c0{background-image:url('assets/pawn-red.webp')}
+.token-c1{background-image:url('assets/pawn-green.webp')}
+.token-c2{background-image:url('assets/pawn-yellow.webp')}
+.token-c3{background-image:url('assets/pawn-blue.webp')}
+.token::before{display:none!important}
+.token::after{
+  content:attr(data-icon);position:absolute;left:50%;right:auto;top:6%;bottom:auto;transform:translateX(-50%);
+  width:auto;height:auto;background:transparent!important;box-shadow:none!important;
+  font-size:13px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));
+}
+@keyframes pawnBounce{0%,100%{transform:translate(-50%,-82%) scale(1)}
+  50%{transform:translate(-50%,-104%) scale(1.16)}}
+.token.movable{
+  animation:pawnBounce .55s ease-in-out infinite!important;z-index:9;cursor:pointer;
+  filter:drop-shadow(0 0 7px rgba(255,215,0,.95)) drop-shadow(0 10px 7px rgba(60,20,0,.5));
+}
+.token.hop{animation:hop .17s ease}
+/* Dice: rich ivory + rose-gold glossy */
+#screen-game .dice,.dice{
+  background:linear-gradient(145deg,#fffef8 0%,#fff3e2 38%,#ffe0ec 72%,#f7c8a0 100%)!important;
+  border:3.5px solid #d99a4e!important;border-radius:22px!important;
+  box-shadow:0 10px 0 rgba(160,95,25,.55),0 22px 34px rgba(150,20,80,.4),
+    inset 0 4px 7px #fff,inset 0 -9px 14px rgba(200,120,60,.4),
+    inset 5px 0 10px rgba(255,255,255,.7),inset -6px 0 12px rgba(200,120,60,.28),
+    0 0 26px rgba(255,180,60,.45)!important;
+}
+#screen-game .dice .pip,.dice .pip{
+  background:radial-gradient(circle at 35% 28%,#ff9ec4,#c2185b 55%,#7a0c3c 100%)!important;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.65),0 1.5px 1.5px rgba(255,255,255,.9)!important;
+}
+.mini-dice{border-color:#ffd98a!important;
+  box-shadow:0 6px 0 rgba(160,95,25,.5),0 12px 20px rgba(0,0,0,.35),
+    inset 0 3px 5px rgba(255,255,255,.75),inset 0 -6px 10px rgba(0,0,0,.3)!important}
+/* Low-end: bhaari shadow/glow kam, rich look barkarar */
+body.low-end #board-wrap{filter:none}
+body.low-end #board{box-shadow:0 8px 18px rgba(120,60,0,.35)!important}
+body.low-end .token{filter:drop-shadow(0 3px 3px rgba(60,20,0,.45));transition:left .12s linear,top .12s linear}
+body.low-end .token.movable{animation:none!important;outline:3px solid #ffd600;outline-offset:-2px;border-radius:12px!important}
+body.low-end .dice{box-shadow:0 6px 14px rgba(150,20,80,.3),inset 0 3px 5px #fff!important}
