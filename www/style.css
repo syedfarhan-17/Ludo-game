@@ -1334,3 +1334,67 @@ body.low-end #lobby-track{transition:transform .2s ease}
 body.low-end .side-chip,body.low-end .live-chip,body.low-end .trio-btn,body.low-end .game-card{backdrop-filter:none}
 body.low-end .logo h1{filter:drop-shadow(0 3px 0 rgba(160,15,75,.8))}
 body.low-end .play-main{box-shadow:0 8px 0 rgba(122,10,55,.75),inset 0 4px 8px #fff!important}
+
+/* ===== v5.4 Screenshot fix: fit one phone screen, pink holo bg always ===== */
+/* Root cause: equipped gold theme (body[data-theme=royal]) was overriding #bg -> yellow.
+   Holographic pink background now wins over every shop theme. */
+html,body{overflow-x:hidden;max-width:100vw}
+body[data-theme] #bg,body.low-end #bg,#bg{
+  background:linear-gradient(180deg,rgba(255,214,234,.12),rgba(255,158,199,.05) 42%,rgba(194,24,91,.18) 84%,rgba(122,16,63,.30)),
+  url('assets/holo-bg.webp') center 28%/cover no-repeat,#f2a9c9!important}
+body{padding-bottom:60px}
+.screen{box-sizing:border-box;max-width:520px;width:100%}
+button{min-width:0;overflow-wrap:break-word}
+#screen-menu{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;
+  padding:calc(8px + env(safe-area-inset-top)) 38px 64px}
+.profile-bar{flex:none;gap:6px}
+.profile-chip{padding:4px 10px 4px 4px!important;gap:7px}
+.profile-chip .avatar{width:34px;height:34px;font-size:19px}
+.profile-meta b{font-size:13px}.profile-meta small{font-size:10px}
+.coins-pill{padding:6px 10px!important;font-size:13px}
+#lobby-viewport{flex:1;min-height:0;display:flex}
+#lobby-track{height:100%}
+.lobby-page{height:100%;min-height:0}
+.logo{flex:none;margin:0}
+.logo-crown{width:52px;margin:0 auto -14px}
+.logo h1{font-size:clamp(38px,11vw,54px);letter-spacing:4px;line-height:1}
+.logo h2{font-size:clamp(17px,5vw,23px);letter-spacing:11px;margin:0}
+.tagline{font-size:10px;letter-spacing:3px;margin:3px 0 0}
+.board-space{flex:1 1 auto;min-height:84px;max-height:24dvh;height:auto;display:flex;align-items:center;justify-content:center}
+.hero-board-mini{height:100%;max-height:190px;max-width:72%;object-fit:contain;border-radius:16px;
+  filter:drop-shadow(0 16px 20px rgba(122,16,63,.55))}
+.live-chip{top:6px;right:0;padding:4px 9px;font-size:10px}
+.side-chip{top:50%;transform:translateY(-50%);width:58px;padding:7px 2px 6px;font-size:20px;border-radius:15px}
+.side-chip b{font-size:8px}.side-chip small{font-size:8px}
+.side-chip:active{transform:translateY(-50%) scale(.93)}
+.mode-cards{flex:none;padding:0 0 6px;gap:4px}
+.mode-card .mc-icon{width:54px;height:54px;font-size:26px;border-width:2.5px}
+.mode-card b{font-size:11px}.mode-card small{font-size:9px}
+.menu-btns{flex:none;gap:8px}
+.play-main{font-size:29px!important;padding:14px 12px!important;letter-spacing:4px}
+.matchmaking{font-size:10px;letter-spacing:3px}
+.duo-row{gap:8px}.duo-row .big-btn{font-size:12px!important;padding:12px 4px!important;white-space:nowrap}
+.trio-row{gap:7px}
+.trio-btn{font-size:20px;padding:8px 2px 7px;border-radius:16px;gap:0}
+.trio-btn b{font-size:10px;white-space:nowrap}.trio-btn small{font-size:8.5px;white-space:nowrap}
+#btn-random{font-size:13px!important;padding:11px 8px!important}
+.more-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+.more-grid .big-btn{font-size:10.5px!important;padding:9px 2px!important;border-radius:14px!important;line-height:1.25}
+.foot{display:none}
+.lobby-dots{flex:none;padding:7px 0 0}
+.lobby-dots span{width:8px;height:8px}
+.lobby-arrow{width:34px;height:64px;font-size:16px;z-index:46}
+.lobby-arrow.left{left:2px}.lobby-arrow.right{right:2px}
+.games-logo h1{font-size:44px}
+.games-grid{gap:10px;flex:1;align-content:center}
+.game-card{padding:16px 6px 13px;border-radius:22px}
+.game-card .gc-icon{font-size:38px}.game-card b{font-size:16px}.game-card small{font-size:10.5px}
+#bottom-nav{height:58px;padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
+#bottom-nav button{font-size:10px;padding:3px 0;border-radius:14px;line-height:1.2}
+#bottom-nav button span{font-size:19px;display:block}
+@media (max-height:700px){
+  .logo-crown{display:none}.logo h1{font-size:36px}.board-space{max-height:17dvh}
+  .mode-card .mc-icon{width:46px;height:46px;font-size:22px}
+  .play-main{font-size:24px!important;padding:11px!important}
+  .more-grid{display:none}
+}
