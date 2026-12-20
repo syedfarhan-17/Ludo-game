@@ -1345,7 +1345,7 @@ body[data-theme] #bg,body.low-end #bg,#bg{
 body{padding-bottom:60px}
 .screen{box-sizing:border-box;max-width:520px;width:100%}
 button{min-width:0;overflow-wrap:break-word}
-#screen-menu{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;
+#screen-menu.active{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;
   padding:calc(8px + env(safe-area-inset-top)) 38px 64px}
 .profile-bar{flex:none;gap:6px}
 .profile-chip{padding:4px 10px 4px 4px!important;gap:7px}
@@ -1923,3 +1923,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lobby-page.page-in-right{animation:pageInRight .32s ease both}
 body.low-end .lobby-page.page-in-left,body.low-end .lobby-page.page-in-right{animation:none}
 .lobby-arrow{position:fixed!important;top:50%!important;z-index:46!important}
+
+/* ===== v5.14 asal click bug fix =====
+   #screen-menu{display:flex} ID specificity se .screen{display:none}
+   ko hara raha tha: lobby hamesha visible, setup us ke neeche chhupa.
+   Ab sirf .active screen dikhegi, baqi sab lazmi hidden. */
+.screen:not(.active){display:none!important}
+#screen-menu.active{display:flex;flex-direction:column}
