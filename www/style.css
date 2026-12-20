@@ -1133,3 +1133,96 @@ body.low-end #board{box-shadow:0 8px 18px rgba(120,60,0,.35)!important}
 body.low-end .token{filter:drop-shadow(0 3px 3px rgba(60,20,0,.45));transition:left .12s linear,top .12s linear}
 body.low-end .token.movable{animation:none!important;outline:3px solid #ffd600;outline-offset:-2px;border-radius:12px!important}
 body.low-end .dice{box-shadow:0 6px 14px rgba(150,20,80,.3),inset 0 3px 5px #fff!important}
+
+/* ===== v5.1 Holographic Future (Farhan design 2) — poori game ===== */
+:root{--holo-pink:#ff2e8f;--holo-rose:#ffb3d9;--holo-gold:#e8a17c;--holo-ink:#7a103f}
+#bg{background:
+  radial-gradient(520px 340px at 12% 6%,rgba(255,46,143,.34),transparent 62%),
+  radial-gradient(520px 340px at 88% 14%,rgba(255,183,213,.5),transparent 62%),
+  radial-gradient(640px 420px at 50% 108%,rgba(255,46,143,.3),transparent 62%),
+  linear-gradient(180deg,rgba(255,214,234,.5),rgba(255,183,213,.34) 48%,rgba(255,158,199,.52)),
+  url('assets/lobby-bg.webp') center/cover no-repeat,#ffd7e8}
+body{color:var(--holo-ink)}
+/* Lobby pages + arrows */
+#screen-menu{position:relative;padding-left:34px;padding-right:34px}
+#lobby-viewport{overflow:hidden;width:100%}
+#lobby-track{display:flex;width:200%;transition:transform .45s cubic-bezier(.22,.9,.28,1)}
+.lobby-page{width:50%;flex:none;display:flex;flex-direction:column;padding:0 2px}
+.lobby-arrow{position:fixed;top:50%;transform:translateY(-50%);z-index:45;width:44px;height:76px;
+  border-radius:999px;border:2px solid rgba(255,255,255,.95);cursor:pointer;font-size:20px;font-weight:900;color:#fff;
+  background:linear-gradient(180deg,rgba(255,179,217,.92),rgba(255,46,143,.92) 58%,rgba(194,24,91,.95));
+  box-shadow:0 0 0 2px rgba(232,161,124,.75),0 0 24px rgba(255,46,143,.75),0 10px 22px rgba(160,15,75,.45),
+    inset 0 3px 6px rgba(255,255,255,.95),inset 0 -8px 14px rgba(122,16,63,.5);
+  text-shadow:0 2px 4px rgba(90,0,40,.7);animation:arrowPulse 1.8s ease-in-out infinite}
+.lobby-arrow.left{left:6px}.lobby-arrow.right{right:6px}
+.lobby-arrow:active{transform:translateY(-50%) scale(.92)}
+.lobby-arrow.dim{opacity:.35;animation:none}
+@keyframes arrowPulse{0%,100%{box-shadow:0 0 0 2px rgba(232,161,124,.75),0 0 16px rgba(255,46,143,.55),inset 0 3px 6px rgba(255,255,255,.95)}
+  50%{box-shadow:0 0 0 2px rgba(255,215,170,.95),0 0 34px rgba(255,46,143,.95),inset 0 3px 6px rgba(255,255,255,.95)}}
+.lobby-dots{display:flex;gap:9px;justify-content:center;padding:14px 0 4px}
+.lobby-dots span{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.75);
+  border:1.5px solid rgba(194,24,91,.55);cursor:pointer;box-shadow:0 2px 6px rgba(160,15,75,.35)}
+.lobby-dots span.on{background:linear-gradient(180deg,#ffb3d9,#ff2e8f);transform:scale(1.35);
+  box-shadow:0 0 14px rgba(255,46,143,.9)}
+/* Holographic panels/buttons har screen par */
+.card,.win-card{background:linear-gradient(165deg,rgba(255,255,255,.82),rgba(255,214,234,.66) 48%,rgba(255,179,213,.6))!important;
+  border:2px solid rgba(255,255,255,.95)!important;border-radius:26px!important;backdrop-filter:blur(10px);
+  box-shadow:0 0 0 1.5px rgba(232,161,124,.55),0 22px 38px rgba(173,20,87,.34),0 0 34px rgba(255,46,143,.3),
+    inset 0 3px 8px #fff,inset 0 -10px 18px rgba(255,46,143,.2)!important;color:var(--holo-ink)}
+.screen-title{color:#c2185b;text-shadow:0 2px 0 #fff,0 0 22px rgba(255,46,143,.65)}
+.lbl,.hint{color:#9c3a6b!important}
+.inp{background:rgba(255,255,255,.88)!important;border:2px solid rgba(255,105,180,.65)!important;color:var(--holo-ink)!important;
+  box-shadow:inset 0 3px 8px rgba(194,24,91,.18),0 0 16px rgba(255,46,143,.25)}
+.big-btn,.roll-btn,.star-btn,.magic-btn{border:2px solid rgba(255,255,255,.95)!important;
+  outline:1.5px solid rgba(232,161,124,.8);outline-offset:-5px;
+  box-shadow:0 9px 0 rgba(160,15,75,.6),0 20px 30px rgba(173,20,87,.4),0 0 26px rgba(255,46,143,.5),
+    inset 0 4px 8px rgba(255,255,255,.95),inset 0 -11px 17px rgba(160,15,75,.45)!important}
+.big-btn.pink,.big-btn.green,.roll-btn{background:linear-gradient(180deg,#ffd7e8,#ff5c9e 34%,#ff2e8f 62%,#c2185b)!important;color:#fff!important}
+.big-btn.cyan{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,183,213,.9) 55%,rgba(255,105,180,.9))!important;color:#a4134f!important}
+.big-btn.ghost{background:linear-gradient(165deg,rgba(255,255,255,.86),rgba(255,214,234,.72))!important;color:#a4134f!important;backdrop-filter:blur(8px)}
+.play-main{font-size:32px!important;padding:26px 16px!important;letter-spacing:3px;
+  box-shadow:0 11px 0 rgba(140,10,65,.65),0 26px 38px rgba(173,20,87,.5),0 0 44px rgba(255,46,143,.85),
+    inset 0 5px 9px #fff,inset 0 -13px 20px rgba(140,10,65,.55)!important}
+/* Mode orbs reference jaise gol */
+.mode-cards{gap:8px}
+.mode-card{border-radius:50%!important;aspect-ratio:.86;padding:16px 2px 12px;
+  background:radial-gradient(circle at 32% 24%,#fff 0%,rgba(255,214,234,.95) 34%,rgba(255,105,180,.82) 72%,rgba(194,24,91,.9))!important;
+  border:2.5px solid rgba(255,255,255,.98)!important;outline:1.5px solid rgba(232,161,124,.85);outline-offset:-6px;
+  box-shadow:0 10px 0 rgba(160,15,75,.55),0 20px 28px rgba(173,20,87,.42),0 0 26px rgba(255,46,143,.55),
+    inset 0 5px 10px #fff,inset 0 -12px 18px rgba(140,10,65,.5)!important;color:#7a103f}
+.mode-card b{font-size:14px}.mode-card small{font-size:10px}
+/* Games page cards */
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.game-card{display:flex;flex-direction:column;align-items:center;gap:5px;padding:26px 10px 22px;cursor:pointer;
+  font-family:inherit;border-radius:28px;border:2.5px solid rgba(255,255,255,.98);
+  outline:1.5px solid rgba(232,161,124,.85);outline-offset:-6px;color:#7a103f;
+  background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(255,214,234,.82) 48%,rgba(255,105,180,.78));
+  box-shadow:0 12px 0 rgba(160,15,75,.55),0 24px 32px rgba(173,20,87,.42),0 0 30px rgba(255,46,143,.5),
+    inset 0 4px 9px #fff,inset 0 -12px 18px rgba(194,24,91,.4);transition:transform .08s}
+.game-card:active{transform:translateY(8px)}
+.game-card .gc-icon{font-size:52px;filter:drop-shadow(0 7px 7px rgba(122,16,63,.5))}
+.game-card b{font-size:19px}.game-card small{font-size:12px;font-weight:700;color:#9c3a6b;text-align:center}
+.games-logo h1{font-size:54px}
+/* Bottom nav holographic glass */
+#bottom-nav{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,214,234,.86))!important;
+  border-top:2px solid rgba(255,255,255,.95);backdrop-filter:blur(12px);
+  box-shadow:0 -8px 26px rgba(255,46,143,.4)}
+#bottom-nav button{color:#9c3a6b}
+#bottom-nav button.nav-active{color:#fff;background:linear-gradient(180deg,#ffb3d9,#ff2e8f);
+  border-radius:18px;box-shadow:0 0 20px rgba(255,46,143,.8),inset 0 3px 6px rgba(255,255,255,.9)}
+/* Board room bhi holographic */
+#screen-game{background:linear-gradient(180deg,rgba(255,240,248,.72),rgba(255,214,234,.6) 55%,rgba(255,183,213,.72)),
+  url('assets/lobby-bg.webp') center/cover no-repeat}
+.pchip{background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(255,214,234,.85))!important;color:var(--holo-ink)!important;
+  border:2px solid rgba(255,255,255,.95)!important;box-shadow:0 8px 18px rgba(173,20,87,.32),0 0 18px rgba(255,46,143,.35)}
+.pchip.turn{box-shadow:0 0 0 2px rgba(232,161,124,.9),0 0 30px rgba(255,46,143,.85)!important}
+.icon-btn{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,183,213,.9))!important;color:#a4134f!important;
+  border:2px solid #fff!important;box-shadow:0 6px 0 rgba(160,15,75,.5),0 0 18px rgba(255,46,143,.5)}
+.league-strip,.event-banner{background:linear-gradient(165deg,rgba(255,255,255,.9),rgba(255,214,234,.82))!important;
+  color:#a4134f!important;border:2px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 8px 0 rgba(160,15,75,.4),0 0 22px rgba(255,46,143,.45)!important}
+/* Low-end */
+body.low-end .lobby-arrow{animation:none;box-shadow:0 6px 14px rgba(160,15,75,.4)}
+body.low-end .card,body.low-end #bottom-nav,body.low-end .big-btn.ghost{backdrop-filter:none}
+body.low-end .big-btn,body.low-end .game-card,body.low-end .mode-card{box-shadow:0 6px 0 rgba(160,15,75,.55),inset 0 2px 5px #fff!important}
+body.low-end #lobby-track{transition:transform .2s ease}

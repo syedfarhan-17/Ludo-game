@@ -31,11 +31,13 @@
     </div>
   </div>
   <button class="league-strip" id="btn-league-strip" title="League dekho"></button>
+  <div id="lobby-viewport"><div id="lobby-track">
+    <div class="lobby-page" id="lobby-page-main">
   <div class="logo">
     <img class="logo-crown" src="assets/crown.webp" alt="">
     <h1>SAMREEN</h1>
     <h2>LUDO</h2>
-    <p class="tagline">Online &nbsp;•&nbsp; Offline</p>
+    <p class="tagline">PLAY &nbsp;•&nbsp; WIN &nbsp;•&nbsp; ROYAL</p>
   </div>
   <div class="hero3d"><img class="hero-board" src="assets/board-rich.webp" alt=""><img class="hero-dice" src="assets/dice-pawns.webp" alt=""></div>
   <div class="event-banner" id="event-banner">🎉 Daily Missions + Lucky Spin — earn coins daily!</div>
@@ -46,12 +48,11 @@
     <button class="mode-card mc-arrow" data-modecard="arrow"><span class="mc-icon">➡️</span><b>Arrow</b><small>+6 jump</small></button>
   </div>
   <div class="menu-btns">
-    <button class="big-btn pink" id="btn-vs-computer">🤖 &nbsp;Play vs Computer</button>
-    <button class="big-btn cyan" id="btn-pass-play">👨‍👩‍👧‍👦 &nbsp;Friends (one phone)</button>
-    <button class="big-btn green play-main" id="btn-online">▶ &nbsp;PLAY ONLINE</button>
+    <button class="big-btn pink" id="btn-vs-computer">🤖 &nbsp;VS COMPUTER</button>
+    <button class="big-btn cyan" id="btn-pass-play">👥 &nbsp;PRIVATE ROOM · Friends</button>
+    <button class="big-btn green play-main" id="btn-online">▶ &nbsp;PLAY</button>
     <button class="big-btn cyan" id="btn-random">🎯 &nbsp;Random Match (online)</button>
     <button class="big-btn pink hidden" id="btn-resume">▶️ &nbsp;Resume Game</button>
-    <button class="big-btn ghost" id="btn-tournament">🏟️ &nbsp;Tournament (entry 🪙300)</button>
     <button class="big-btn ghost" id="btn-events">🎉 &nbsp;Events</button>
     <button class="big-btn pink" id="btn-pass">🎫 &nbsp;Ludo Pass</button>
     <button class="big-btn ghost" id="btn-rewards">🎡 &nbsp;Missions &amp; Lucky Spin</button>
@@ -61,13 +62,25 @@
     <button class="big-btn ghost" id="btn-friends">👥 &nbsp;Friends</button>
     <button class="big-btn ghost" id="btn-how">📜 &nbsp;Rules</button>
     <button class="big-btn ghost" id="btn-settings">⚙️ &nbsp;Settings</button>
-    <button class="big-btn ghost" id="btn-snakes">🐍 &nbsp;Snakes &amp; Ladders</button>
-    <button class="big-btn ghost" id="btn-domino">🁢 &nbsp;Domino</button>
-    <button class="big-btn ghost" id="btn-club">🏠 &nbsp;Adda Club</button>
-    <button class="big-btn ghost" id="btn-jackaroo">🃏 &nbsp;Jackaroo</button>
-    <button class="big-btn ghost" id="btn-carrom">🎯 &nbsp;Carrom</button>
   </div>
   <p class="foot">Farhan Edition ⚡</p>
+    </div>
+    <div class="lobby-page" id="lobby-page-games">
+      <div class="logo games-logo"><img class="logo-crown" src="assets/crown.webp" alt=""><h1>GAMES</h1><h2>MORE FUN</h2><p class="tagline">Swipe back for Ludo</p></div>
+      <div class="games-grid">
+      <button class="game-card" id="btn-tournament"><span class="gc-icon">🏟️</span><b>Tournament</b><small>Entry 🪙300 · prize 1500</small></button>
+      <button class="game-card" id="btn-jackaroo"><span class="gc-icon">🃏</span><b>Jackaroo</b><small>2v2 cards race</small></button>
+      <button class="game-card" id="btn-carrom"><span class="gc-icon">🎯</span><b>Carrom</b><small>Strike & pocket</small></button>
+      <button class="game-card" id="btn-domino"><span class="gc-icon">🁢</span><b>Domino</b><small>Match the tiles</small></button>
+      <button class="game-card" id="btn-snakes"><span class="gc-icon">🐍</span><b>Snakes & Ladders</b><small>Race to 100</small></button>
+      <button class="game-card" id="btn-club"><span class="gc-icon">🏠</span><b>Adda Club</b><small>Chat with your club</small></button>
+      </div>
+      <p class="foot">Samreen Games ⚡</p>
+    </div>
+  </div></div>
+  <button class="lobby-arrow left" id="lobby-prev" aria-label="Previous page">◀</button>
+  <button class="lobby-arrow right" id="lobby-next" aria-label="Games page">▶</button>
+  <div class="lobby-dots"><span class="on" data-dot="0"></span><span data-dot="1"></span></div>
 </section>
 
 <!-- SETUP (offline) -->
