@@ -1848,7 +1848,7 @@ button{touch-action:manipulation}
   overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;padding-bottom:84px;scrollbar-width:none}
 .screen.active::-webkit-scrollbar{display:none}
-#screen-menu.active{overflow:hidden!important;padding-bottom:62px;touch-action:none}
+#screen-menu.active{overflow:hidden!important;padding-bottom:62px;touch-action:manipulation}
 #screen-menu .lobby-page{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}
 #screen-menu .board-space{flex:1 1 0;min-height:0}
 #screen-menu .hero-board-mini{max-height:100%}
@@ -1895,3 +1895,10 @@ button{touch-action:manipulation}
   #screen-menu .game-card small{display:none}
   #screen-menu .lobby-dots{padding-top:3px}
 }
+
+/* v5.10 click fix: koi invisible overlay click na roke */
+#splash.gone{display:none!important;pointer-events:none!important}
+#tutorial.hidden{display:none!important;pointer-events:none!important}
+#toast{pointer-events:none!important}
+#win-overlay.hidden{display:none!important;pointer-events:none!important}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
