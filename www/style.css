@@ -1398,3 +1398,23 @@ button{min-width:0;overflow-wrap:break-word}
   .play-main{font-size:24px!important;padding:11px!important}
   .more-grid{display:none}
 }
+
+/* v5.5 page slider fix + clean lobby */
+#lobby-viewport{overflow:hidden!important;width:100%;flex:1 1 auto;min-height:0}
+#lobby-track{display:flex!important;width:200%!important;min-width:200%;flex:none!important;height:100%}
+.lobby-page{width:50%!important;flex:0 0 50%!important;max-width:50%;box-sizing:border-box;overflow:hidden}
+#screen-menu{padding-left:36px;padding-right:36px}
+.board-space{max-height:30dvh}
+.hero-board-mini{max-height:230px}
+.duo-row .big-btn{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:13px 2px!important}
+.trio-btn b,.trio-btn small{white-space:nowrap}
+.resume-small{align-self:center;border:2px solid rgba(255,255,255,.95);cursor:pointer;color:#fff;font-weight:900;font-size:13px;
+ padding:8px 20px;border-radius:999px;background:linear-gradient(180deg,#ff7eb6,#e91e7f);box-shadow:0 6px 0 #9c0e57,0 12px 20px rgba(160,15,75,.4)}
+.resume-small.hidden{display:none}
+.extras-grid{display:flex;flex-direction:column;gap:8px;flex:none;padding-top:10px}
+.extras-grid #btn-random{font-size:14px!important;padding:12px 8px!important;white-space:nowrap}
+.extras-grid .more-grid{display:grid!important;grid-template-columns:repeat(3,1fr);gap:7px}
+.extras-grid .more-grid .big-btn{font-size:12px!important;padding:11px 2px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:16px!important}
+.games-grid{flex:none;align-content:start}
+.game-card b{white-space:nowrap}
+@media (max-height:700px){.extras-grid .more-grid .big-btn{padding:8px 2px!important}.game-card{padding:10px 4px 8px}}
