@@ -1930,3 +1930,23 @@ body.low-end .lobby-page.page-in-left,body.low-end .lobby-page.page-in-right{ani
    Ab sirf .active screen dikhegi, baqi sab lazmi hidden. */
 .screen:not(.active){display:none!important}
 #screen-menu.active{display:flex;flex-direction:column}
+
+/* ===== v5.15 icon wali 3D gatiyan =====
+   Har khane ki goti usi icon jaisi: Mauve 🌸 Matcha 🍀 Butter 🦋 Lavender 🪻 */
+.token{
+  width:6.6%!important;aspect-ratio:.72!important;
+  background-size:contain!important;background-repeat:no-repeat!important;
+  background-position:center bottom!important;
+}
+.token::before,.token::after{display:none!important;content:none!important}
+.token-c0{background-image:url('assets/token-mauve.webp')!important}
+.token-c1{background-image:url('assets/token-matcha.webp')!important}
+.token-c2{background-image:url('assets/token-butter.webp')!important}
+.token-c3{background-image:url('assets/token-lavender.webp')!important}
+.hero-token{position:absolute;width:15%;max-width:64px;z-index:4;pointer-events:none;
+  filter:drop-shadow(0 8px 8px rgba(120,40,90,.45));animation:heroIconFloat 3s ease-in-out infinite}
+.hero-token.ht-mauve{left:4%;top:0}
+.hero-token.ht-matcha{right:4%;top:0;animation-delay:.7s}
+.hero-token.ht-lavender{left:4%;bottom:0;animation-delay:1.4s}
+.hero-token.ht-butter{right:4%;bottom:0;animation-delay:2.1s}
+body.low-end .hero-token{animation:none}
