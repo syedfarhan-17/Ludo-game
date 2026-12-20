@@ -1987,3 +1987,76 @@ body.low-end .hero-token{animation:none}
   border-radius:16px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
 #board-wrap.board-skinned #tokens{inset:14px}
 body.low-end #board-wrap.board-skinned{box-shadow:0 0 0 3px var(--board-frame)}
+
+/* ===== v5.18 Saaf 3D board khane (original picture jaisay) =====
+   Har dabba alag: mazboot outline + gap + halki 3D depth.
+   Yard aik solid pastel hissa (checkered ghula hua khatam).
+   Goti khane ke andar center mein baithi, size cell se chhota. */
+#board{
+  padding:7px!important;gap:2.5px!important;
+  background:linear-gradient(145deg,#6b4a63,#4a2f47)!important;
+  border:5px solid #d9a441!important;border-radius:20px;
+}
+#board .cell{border-radius:4px;box-sizing:border-box}
+/* Yard: solid pastel, koi per-cell checker nahi */
+#board .cell.yard-pink,#board .cell.yard-green,
+#board .cell.yard-yellow,#board .cell.yard-cyan{
+  border:none!important;box-shadow:none!important;border-radius:0!important}
+#board .cell.yard-pink{background:#d99cba!important}
+#board .cell.yard-green{background:#a5c178!important}
+#board .cell.yard-yellow{background:#eed27e!important}
+#board .cell.yard-cyan{background:#bda3e8!important}
+/* Track ke dabbe: safed-cream 3D tile, mazboot outline */
+#board .cell.track{
+  background:linear-gradient(180deg,#ffffff 0%,#fdf6e9 55%,#eadfc6 100%)!important;
+  border:1.5px solid #5b4356!important;
+  box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(120,85,60,.35),
+    inset 2px 0 0 rgba(255,255,255,.7),0 2px 3px rgba(40,20,40,.45)!important;
+}
+/* Home column ke dabbe: rang walay alag alag 3D tile */
+#board .cell[class*="home-"]{
+  border:1.5px solid #5b4356!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(0,0,0,.28),
+    0 2px 3px rgba(40,20,40,.45)!important;
+}
+#board .cell.home-pink{background:linear-gradient(180deg,#e8b7cb,#c97b9c)!important}
+#board .cell.home-green{background:linear-gradient(180deg,#c2d69c,#7fa653)!important}
+#board .cell.home-yellow{background:linear-gradient(180deg,#f6e29a,#dfb84a)!important}
+#board .cell.home-cyan{background:linear-gradient(180deg,#d3c2f2,#9b7ed9)!important}
+/* Safe star khane: original ki jagah par BARA icon, rang wala ring */
+#board .cell.safe-star{
+  background:radial-gradient(circle at 50% 42%,#ffffff,#fff3d9 78%)!important;
+  border:2px solid var(--safe-ring,#c97b9c)!important;
+  box-shadow:inset 0 0 0 2px #fff,inset 0 -3px 0 rgba(120,85,60,.3),
+    0 0 0 1.5px #5b4356,0 2px 4px rgba(40,20,40,.5)!important;
+}
+#board .cell .safe-icon{
+  font-size:clamp(19px,5.2vw,32px)!important;line-height:1;
+  filter:drop-shadow(0 2px 2px rgba(60,30,60,.55));
+}
+/* Start safe khane: rang wala dabba + bara icon */
+#board .cell.safe-start{
+  border:2px solid #5b4356!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -3px 0 rgba(0,0,0,.3),
+    inset 0 0 0 2px rgba(255,255,255,.65),0 2px 3px rgba(40,20,40,.45)!important;
+}
+#board .cell.start-pink{background:linear-gradient(180deg,#e8b7cb,#c97b9c)!important}
+#board .cell.start-green{background:linear-gradient(180deg,#c2d69c,#7fa653)!important}
+#board .cell.start-yellow{background:linear-gradient(180deg,#f6e29a,#dfb84a)!important}
+#board .cell.start-cyan{background:linear-gradient(180deg,#d3c2f2,#9b7ed9)!important}
+#board .cell .safe-arrow{font-size:11px;right:2px;bottom:1px}
+/* Center bhi saaf outline wala */
+#board .board-center{border:2px solid #5b4356!important;border-radius:5px}
+/* Goti: khane ke andar fit, base dabbe ke center par baitha */
+#tokens{inset:12px!important}
+#board-wrap.board-skinned #tokens{inset:26px!important}
+.token{
+  width:5.3%!important;aspect-ratio:.78!important;
+  transform:translate(-50%,-62%)!important;
+  filter:drop-shadow(0 4px 3px rgba(50,25,55,.55))!important;
+}
+.token.token-model{width:5.7%!important;aspect-ratio:.78!important}
+@keyframes pawnBounce58{0%,100%{transform:translate(-50%,-62%) scale(1)}
+  50%{transform:translate(-50%,-88%) scale(1.15)}}
+body.low-end #board .cell.track,body.low-end #board .cell[class*="home-"]{
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)!important}
