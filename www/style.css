@@ -2519,3 +2519,31 @@ body.low-end #dice.rolling{animation:none!important}
 @keyframes diceTumble{0%{transform:perspective(500px) rotateX(0) rotateY(0) translateY(0)}30%{transform:perspective(500px) rotateX(200deg) rotateY(160deg) translateY(-26px) scale(1.12)}60%{transform:perspective(500px) rotateX(320deg) rotateY(300deg) translateY(4px)}100%{transform:perspective(500px) rotateX(8deg) rotateY(-8deg) translateY(0)}}
 body.low-end #screen-game #dice{transform:none;box-shadow:0 6px 14px rgba(150,50,110,.35)!important}
 body.low-end #screen-game #dice.rolling{animation:none}
+
+/* ===== v5.25 Desktop Chrome board squashed fix =====
+   Board flex mein shrink ho kar horizontal strip ban raha tha.
+   Ab board hamesha square, match aik screen mein fit, nav match mein hide. */
+#screen-game.active{display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden;padding:6px 10px 8px;box-sizing:border-box}
+#screen-game .game-top{flex:none}
+#players-bar{flex:none;margin:4px 2px}
+#board-wrap{flex:none!important;width:min(100%,560px,calc(100dvh - 300px));min-width:240px;aspect-ratio:1/1!important;margin:0 auto;position:relative}
+#board{position:absolute;inset:0}
+#tokens{position:absolute;inset:0;overflow:hidden}
+#turn-msg{flex:none;margin:6px auto 2px;padding:5px 14px}
+#screen-game .magic-row{flex:none;margin:2px 0}
+#screen-game .dice-row{flex:none;padding:4px 0 2px;gap:18px}
+#screen-game #dice{width:68px;height:68px;border-radius:18px}
+#screen-game .star-bottom{flex:none;padding:2px 0 0}
+body.in-game #bottom-nav{display:none!important}
+body.in-game{padding-bottom:0!important}
+@media (max-height:760px){
+ #screen-game .game-title{font-size:20px}
+ #players-bar .pavatar{width:34px;height:34px}
+ #players-bar .pavatar-img{width:36px;height:36px}
+ #board-wrap{width:min(100%,560px,calc(100dvh - 262px))}
+ #screen-game #dice{width:56px;height:56px}
+}
+@media (min-width:900px){
+ #screen-game.active{max-width:620px}
+ #board-wrap{width:min(100%,560px,calc(100dvh - 290px))}
+}
