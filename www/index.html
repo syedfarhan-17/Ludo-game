@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#07031a">
+<meta name="theme-color" content="#e8c8e8">
 <title>Ludo Royal</title>
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
@@ -22,13 +22,16 @@
   <div class="profile-bar">
     <button class="profile-chip" id="btn-profile">
       <span class="avatar" id="menu-avatar">🦁</span>
-      <span class="profile-meta"><b id="menu-name">Farhan</b><small id="menu-level">Level 1 · Rookie</small></span>
+      <span class="profile-meta"><b id="menu-name">Farhan</b><small id="menu-level">Lv. 1</small><span class="xp-bar"><i id="menu-xp-fill"></i></span></span>
     </button>
-    <div style="display:flex;gap:8px;align-items:center">
-      <button class="coins-pill" id="btn-lang" style="cursor:pointer;font-family:inherit">اردو</button>
-      <div class="coins-pill">🪙 <span id="menu-coins">1000</span></div>
-      <div class="coins-pill gem">💎 <span id="menu-gems">0</span></div>
+    <div class="top-pills">
+      <button class="coins-pill" id="btn-coins-pill" title="Shop">🪙 <span id="menu-coins">1000</span><span class="plus">+</span></button>
+      <button class="coins-pill gem" id="btn-gems-pill" title="Shop">💎 <span id="menu-gems">0</span><span class="plus">+</span></button>
     </div>
+  </div>
+  <div class="bubble-col">
+    <button class="bubble-btn" id="btn-mail" aria-label="Daily rewards">✉️<span class="bubble-badge">3</span></button>
+    <button class="bubble-btn" id="btn-settings" aria-label="Settings">⚙️</button>
   </div>
   <button class="league-strip" id="btn-league-strip" title="League dekho"></button>
   <div id="lobby-viewport"><div id="lobby-track">
@@ -36,44 +39,47 @@
   <div class="logo">
     <img class="logo-crown" src="assets/crown.webp" alt="">
     <h1>LUDO</h1>
-    <h2>R O Y A L</h2>
-    <p class="tagline">PLAY &nbsp;•&nbsp; WIN &nbsp;•&nbsp; ROYAL</p>
+    <h2>Royal</h2>
   </div>
-  <div class="board-space"><span class="hero-color-icons"><i>🌸</i><i>🍀</i><i>🪻</i><i>🦋</i></span><img class="hero-board-mini" src="assets/board-rich.webp" alt=""><span class="live-chip">● LIVE</span><button class="side-chip daily" id="btn-daily-side">🎁<b>DAILY<br>REWARD</b><small>Claim</small></button><button class="side-chip spin" id="btn-spin-side">🎡<b>LUCKY<br>SPIN</b><small>Free Spin</small></button></div>
+  <div class="board-space">
+    <span class="crystal-dice dice-left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <img class="hero-board-mini" src="assets/board-rich.webp" alt="">
+    <span class="crystal-dice dice-right" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="hero-color-icons"><i>🌸</i><i>🍀</i><i>🪻</i><i>🦋</i></span>
+  </div>
   <div class="event-banner" id="event-banner">🎉 Daily Missions + Lucky Spin — earn coins daily!</div>
   <div class="mode-cards">
-    <button class="mode-card mc-classic" data-modecard="classic"><span class="mc-icon">👑</span><b>Classic</b><small>4 tokens</small></button>
-    <button class="mode-card mc-quick" data-modecard="quick"><span class="mc-icon">⚡</span><b>Quick</b><small>2 tokens</small></button>
-    <button class="mode-card mc-master" data-modecard="master"><span class="mc-icon">🏆</span><b>Master</b><small>capture first</small></button>
-    <button class="mode-card mc-arrow" data-modecard="arrow"><span class="mc-icon">➡️</span><b>Arrow</b><small>+6 jump</small></button>
+    <button class="mode-card orb-quick" data-modecard="quick"><span class="mc-icon">⚡</span><b>QUICK</b><small>Classic Match</small></button>
+    <button class="mode-card orb-master" data-modecard="master"><span class="mc-icon">👑</span><b>MASTER</b><small>Ranked Battle</small></button>
+    <button class="mode-card orb-team" data-modecard="team"><span class="mc-icon">👥</span><b>TEAM</b><small>2v2 Co-op</small></button>
+    <button class="mode-card orb-private" data-modecard="private"><span class="mc-icon">🔒</span><b>PRIVATE</b><small>Create Room</small></button>
   </div>
   <div class="menu-btns">
-    <button class="big-btn green play-main" id="btn-online">▶ &nbsp;PLAY</button>
-    <p class="matchmaking">✦ MATCHMAKING &nbsp;•&nbsp; ~3 SEC ✦</p>
+    <button class="big-btn green play-main" id="btn-online"><span class="play-circle">▶</span><span class="play-word">PLAY</span><span class="play-spark">✦</span></button>
+    <p class="win-line">Win up to 1,000 Coins! 🪙</p>
+    <button class="resume-small hidden" id="btn-resume">▶ Resume Game</button>
+  </div>
+    </div>
+    <div class="lobby-page" id="lobby-page-games">
+      <div class="logo games-logo"><img class="logo-crown" src="assets/crown.webp" alt=""><h1>GAMES</h1><h2>More Fun</h2><p class="tagline">Swipe back for Ludo</p></div>
+      <div class="games-grid">
+      <button class="game-card" id="btn-tournament"><span class="gc-icon">🏟️</span><b>Tournament</b><small>Entry 🪙300 · prize 1500</small></button>
+      <button class="game-card" id="btn-jackaroo"><span class="gc-icon">🃏</span><b>Jackaroo</b><small>2v2 cards race</small></button>
+      <button class="game-card" id="btn-carrom"><span class="gc-icon">🎯</span><b>Carrom</b><small>Strike &amp; pocket</small></button>
+      <button class="game-card" id="btn-domino"><span class="gc-icon">🁢</span><b>Domino</b><small>Match the tiles</small></button>
+      <button class="game-card" id="btn-snakes"><span class="gc-icon">🐍</span><b>Snakes</b><small>Race to 100</small></button>
+      <button class="game-card" id="btn-club"><span class="gc-icon">🏠</span><b>Adda Club</b><small>Chat with your club</small></button>
+      </div>
+      <div class="extras-grid">
     <div class="duo-row">
     <button class="big-btn pink" id="btn-vs-computer">🤖 VS COMPUTER</button>
-    <button class="big-btn cyan" id="btn-pass-play">👥 PRIVATE ROOM</button>
+    <button class="big-btn cyan" id="btn-pass-play">👥 PASS &amp; PLAY</button>
     </div>
     <div class="trio-row">
     <button class="trio-btn" id="btn-tournament-home">🏆<b>TOURNAMENT</b><small>Win 5,000 Coins</small></button>
     <button class="trio-btn" id="btn-leaderboard">👑<b>LEADERBOARD</b><small>Top Players</small></button>
     <button class="trio-btn" id="btn-shop">🎁<b>SHOP</b><small>Special Offers</small></button>
     </div>
-    <button class="resume-small hidden" id="btn-resume">▶ Resume Game</button>
-  </div>
-  <p class="foot">Farhan Edition ⚡</p>
-    </div>
-    <div class="lobby-page" id="lobby-page-games">
-      <div class="logo games-logo"><img class="logo-crown" src="assets/crown.webp" alt=""><h1>GAMES</h1><h2>MORE FUN</h2><p class="tagline">Swipe back for Ludo</p></div>
-      <div class="games-grid">
-      <button class="game-card" id="btn-tournament"><span class="gc-icon">🏟️</span><b>Tournament</b><small>Entry 🪙300 · prize 1500</small></button>
-      <button class="game-card" id="btn-jackaroo"><span class="gc-icon">🃏</span><b>Jackaroo</b><small>2v2 cards race</small></button>
-      <button class="game-card" id="btn-carrom"><span class="gc-icon">🎯</span><b>Carrom</b><small>Strike & pocket</small></button>
-      <button class="game-card" id="btn-domino"><span class="gc-icon">🁢</span><b>Domino</b><small>Match the tiles</small></button>
-      <button class="game-card" id="btn-snakes"><span class="gc-icon">🐍</span><b>Snakes & Ladders</b><small>Race to 100</small></button>
-      <button class="game-card" id="btn-club"><span class="gc-icon">🏠</span><b>Adda Club</b><small>Chat with your club</small></button>
-      </div>
-      <div class="extras-grid">
     <button class="big-btn cyan" id="btn-random">🎯 &nbsp;Random Match (online)</button>
     <div class="more-grid">
     <button class="big-btn ghost" id="btn-events">🎉 Events</button>
@@ -82,7 +88,9 @@
     <button class="big-btn ghost" id="btn-collection">🎒 Collection</button>
     <button class="big-btn ghost" id="btn-friends">👥 Friends</button>
     <button class="big-btn ghost" id="btn-how">📜 Rules</button>
-    <button class="big-btn ghost" id="btn-settings">⚙️ Settings</button>
+    <button class="big-btn ghost" id="btn-daily-side">🎁 Daily Reward</button>
+    <button class="big-btn ghost" id="btn-spin-side">🎡 Lucky Spin</button>
+    <button class="big-btn ghost" id="btn-lang">اردو</button>
     </div>
       </div>
       <p class="foot">Ludo Royal Games ⚡</p>
@@ -483,7 +491,7 @@
   <button data-nav="home"><span>🏠</span>Home</button>
   <button data-nav="friends"><span>👥</span>Friends</button>
   <button data-nav="leaderboard"><span>🏆</span>Rank</button>
-  <button data-nav="shop"><span>🎨</span>Shop</button>
+  <button data-nav="shop"><span>🛍️</span>Shop</button>
   <button data-nav="profile"><span>👤</span>Profile</button>
 </nav>
 <script src="logic.js"></script>
