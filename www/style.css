@@ -2096,3 +2096,78 @@ body.low-end #board .cell.track,body.low-end #board .cell[class*="home-"]{
   color:#fff;font-size:clamp(16px,4.6vw,28px);line-height:1;font-weight:900;pointer-events:none;
   -webkit-text-stroke:1.5px #5b4356;text-shadow:0 2px 3px rgba(40,20,40,.55)}
 body.low-end #board .cell .safe-star-mark{text-shadow:0 1px 0 rgba(91,67,86,.8)}
+
+/* ===== v5.20 Holographic Pastel board (Farhan ka choose kiya design 1) =====
+   System original wala hi: 52 track, 6 home, 8 safe, capture, exact finish.
+   Sirf design: iridescent holographic frame, glossy pastel yards, pearl
+   3D dabbe, baray gold/rang walay star, center trophy medallion. */
+#board-wrap{filter:drop-shadow(0 26px 34px rgba(150,80,150,.5)) drop-shadow(0 0 26px rgba(255,183,220,.55))}
+#board{
+  padding:9px!important;gap:3px!important;border-radius:26px!important;
+  border:6px solid transparent!important;
+  background:
+    linear-gradient(160deg,#fffafd,#fdf0f7 38%,#f1eafd 68%,#eaf6e6) padding-box,
+    linear-gradient(135deg,#ffd9ec,#c9b8ff 28%,#a8e6e0 52%,#ffe9a8 76%,#ffb7d9) border-box!important;
+  box-shadow:0 20px 44px rgba(150,80,150,.42),0 0 0 3px rgba(255,255,255,.95),
+    0 0 34px rgba(255,183,220,.65),inset 0 2px 10px #fff,
+    inset 0 -10px 22px rgba(201,123,156,.18)!important;
+}
+#board .cell{border-radius:22%!important}
+/* Yards: glossy holographic pastel (design picture jaisay chamaktay) */
+#board .cell.yard-pink{background:linear-gradient(145deg,#ffd3e8,#f3a8c9 55%,#e58bb5)!important}
+#board .cell.yard-green{background:linear-gradient(145deg,#dff2c2,#b5d68d 55%,#97bd6d)!important}
+#board .cell.yard-yellow{background:linear-gradient(145deg,#fff3bf,#f7dd85 55%,#ecc95e)!important}
+#board .cell.yard-cyan{background:linear-gradient(145deg,#e6dbff,#c3abf2 55%,#a988e0)!important}
+#board .yard-box{
+  border-radius:18%!important;border:3px solid rgba(255,255,255,.95)!important;
+  background:linear-gradient(150deg,rgba(255,255,255,.82),rgba(255,244,250,.55))!important;
+  box-shadow:inset 0 3px 10px #fff,inset 0 -12px 22px rgba(180,110,170,.22),
+    0 6px 16px rgba(150,80,150,.3),0 0 0 2px rgba(217,164,65,.35)!important;
+}
+#board .yard-slot{
+  border:3px solid rgba(255,255,255,.98)!important;
+  box-shadow:inset 0 3px 7px rgba(255,255,255,.95),inset 0 -7px 12px rgba(90,50,90,.35),
+    0 0 0 2px rgba(150,100,140,.35),0 4px 9px rgba(120,60,110,.4)!important;
+}
+/* Track dabbe: pearl-white glossy 3D tile, saaf outline */
+#board .cell.track{
+  background:linear-gradient(180deg,#ffffff,#fff8f1 52%,#f3e6dc)!important;
+  border:1.5px solid rgba(150,105,145,.55)!important;
+  box-shadow:inset 0 2px 0 #fff,inset 0 -4px 0 rgba(190,140,160,.35),
+    inset 2px 0 0 rgba(255,255,255,.8),0 2px 4px rgba(120,70,120,.3)!important;
+}
+/* Home column: rang walay glossy dabbe, alag alag, rastay se mile hue */
+#board .cell[class*="home-"]{
+  border:1.5px solid rgba(120,80,120,.5)!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.9),inset 0 -4px 0 rgba(90,50,90,.3),
+    0 2px 4px rgba(120,70,120,.35)!important;
+}
+#board .cell.home-pink{background:linear-gradient(180deg,#f6c3da,#e58bb5)!important}
+#board .cell.home-green{background:linear-gradient(180deg,#cfe6ab,#97bd6d)!important}
+#board .cell.home-yellow{background:linear-gradient(180deg,#fbe9a3,#ecc95e)!important}
+#board .cell.home-cyan{background:linear-gradient(180deg,#d9c8f8,#a988e0)!important}
+/* Safe star: baray gold star, rang wala glow ring (design picture jaisay) */
+#board .cell.safe-star{
+  background:radial-gradient(circle at 50% 40%,#ffffff,#fff6da 80%)!important;
+  border:2px solid var(--safe-ring,#c97b9c)!important;
+  box-shadow:inset 0 0 0 2px #fff,inset 0 -4px 0 rgba(190,140,90,.35),
+    0 0 10px var(--safe-ring,#c97b9c),0 2px 4px rgba(120,70,120,.35)!important;
+}
+#board .cell .safe-star-mark{
+  color:#f2b63c!important;-webkit-text-stroke:1.5px #a8741a!important;
+  text-shadow:0 2px 0 rgba(150,100,20,.7),0 0 10px rgba(255,205,80,.9)!important;
+}
+#board .cell.safe-start .safe-star-mark{color:#fff!important;-webkit-text-stroke:1.5px rgba(90,50,90,.75)!important}
+#board .cell.start-pink{background:linear-gradient(180deg,#f6c3da,#e58bb5)!important}
+#board .cell.start-green{background:linear-gradient(180deg,#cfe6ab,#97bd6d)!important}
+#board .cell.start-yellow{background:linear-gradient(180deg,#fbe9a3,#ecc95e)!important}
+#board .cell.start-cyan{background:linear-gradient(180deg,#d9c8f8,#a988e0)!important}
+/* Center: sahi simt triangles + gold trophy medallion */
+#board .board-center{
+  border:3px solid rgba(255,255,255,.95)!important;border-radius:18%!important;
+  box-shadow:inset 0 0 0 2px rgba(217,164,65,.8),inset 0 4px 12px rgba(255,255,255,.7),
+    0 0 18px rgba(255,205,80,.75),0 5px 12px rgba(120,70,120,.4)!important;
+  font-size:clamp(22px,6.4vw,38px)!important;
+}
+body.low-end #board{box-shadow:0 10px 22px rgba(150,80,150,.4)!important}
+body.low-end #board-wrap{filter:none}
