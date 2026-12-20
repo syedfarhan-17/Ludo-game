@@ -895,3 +895,143 @@ body.low-end .card,body.low-end .profile-chip,body.low-end #players-bar .pchip,
 body.low-end .event-banner,body.low-end .league-strip,body.low-end #chat-panel{backdrop-filter:none;-webkit-backdrop-filter:none}
 body.low-end #board{animation:none;box-shadow:0 10px 24px rgba(190,60,120,.35)}
 body.low-end .hero-art{height:200px}
+
+/* ===== v4.7 asal 3D/4D Buttons (Farhan correction: theme ke sath button bhi reference jaise) ===== */
+/* Har button: upar gloss, beech gradient, neeche darker base edge, rose-gold kinara, soft shadow */
+.big-btn,.star-btn,#btn-roll,.shop-buy,.magic-btn,.icon-btn,.seg button,
+.chat-quick button,.chat-send,.avatar-row button,.mode-card{
+  position:relative;overflow:hidden;isolation:isolate;cursor:pointer;
+  border:2.5px solid rgba(255,235,210,.95)!important;
+  outline:1.5px solid rgba(232,161,124,.65);outline-offset:-5px;
+  box-shadow:
+    0 8px 0 var(--btn-edge,#a3135f),
+    0 14px 0 rgba(163,19,95,.18),
+    0 24px 38px rgba(190,40,110,.42),
+    inset 0 3px 0 rgba(255,255,255,.95),
+    inset 0 12px 18px rgba(255,255,255,.35),
+    inset 0 -10px 16px rgba(120,10,70,.28),
+    inset 3px 0 8px rgba(255,255,255,.35),
+    inset -3px 0 8px rgba(120,10,70,.18)!important;
+  text-shadow:0 2px 0 rgba(120,10,70,.45),0 4px 10px rgba(120,10,70,.35);
+  transition:transform .09s ease,box-shadow .09s ease,filter .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+/* Upar wali sheeshe jaisi gloss parat */
+.big-btn::before,.star-btn::before,#btn-roll::before,.shop-buy::before,
+.magic-btn::before,.icon-btn::before,.seg button::before,.mode-card::before{
+  content:'';position:absolute;left:4%;right:4%;top:3px;height:46%;z-index:0;pointer-events:none;
+  border-radius:999px 999px 60% 60%/999px 999px 100% 100%;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.38) 55%,rgba(255,255,255,0));
+}
+/* Shine sweep jo button par ghumti hai */
+.big-btn::after,.star-btn::after,#btn-roll::after,.mode-card::after{
+  content:''!important;position:absolute;top:-20%;left:-90%;width:45%;height:140%;z-index:0;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:skewX(-24deg);animation:btnShine47 3.2s ease-in-out infinite;
+}
+@keyframes btnShine47{0%,55%{left:-90%}88%,100%{left:150%}}
+.big-btn>*{position:relative;z-index:1}
+/* Dabne par asal button ki tarah neeche dhasta hai */
+.big-btn:active,.star-btn:active,#btn-roll:active,.shop-buy:active,.magic-btn:active,
+.icon-btn:active,.seg button:active,.chat-quick button:active,.chat-send:active,
+.avatar-row button:active{
+  transform:translateY(7px) scale(.985)!important;filter:brightness(1.05);
+  box-shadow:
+    0 1px 0 var(--btn-edge,#a3135f),
+    0 6px 14px rgba(190,40,110,.35),
+    inset 0 2px 0 rgba(255,255,255,.8),
+    inset 0 -4px 8px rgba(120,10,70,.3)!important;
+}
+.big-btn:hover,.star-btn:hover,#btn-roll:hover,.mode-card:hover{filter:brightness(1.07) saturate(1.08)}
+/* Bare pill buttons — reference wala PLAY ONLINE look */
+.big-btn{border-radius:999px!important;padding:20px 26px!important;font-size:21px!important;
+  font-weight:900;letter-spacing:.6px;text-transform:uppercase}
+#screen-menu .big-btn.pink,.big-btn.pink{--btn-edge:#9c0e57;
+  background:linear-gradient(180deg,#ffb3d9 0%,#ff5fa8 32%,#ff2e8f 62%,#d81b72 100%)!important;color:#fff}
+#screen-menu .big-btn.cyan,.big-btn.cyan{--btn-edge:#b03a7d;
+  background:linear-gradient(180deg,#ffd1e6 0%,#ff8fc0 38%,#f75fa8 70%,#e0448f 100%)!important;color:#fff}
+#screen-menu .big-btn.green,.big-btn.green{--btn-edge:#b85c14;
+  background:linear-gradient(180deg,#ffe3b3 0%,#ffb35c 38%,#ff8a3d 72%,#f06a1d 100%)!important;color:#fff}
+#screen-menu .big-btn.ghost,.big-btn.ghost{--btn-edge:#e59ec2;
+  background:linear-gradient(180deg,#ffffff 0%,#ffe9f4 45%,#ffd1e6 100%)!important;color:#c2185b;
+  text-shadow:0 1px 0 #fff}
+/* Mode cards: floating 3D cards, icon bare glossy gole mein */
+.mode-cards{padding:14px 6px 22px;gap:16px}
+.mode-card{border-radius:28px!important;padding:22px 8px 18px!important;min-width:138px;
+  transform:perspective(600px) rotateX(4deg);
+  box-shadow:
+    0 10px 0 var(--btn-edge,#a3135f),
+    0 26px 40px rgba(190,40,110,.45),
+    inset 0 3px 0 rgba(255,255,255,.95),
+    inset 0 16px 24px rgba(255,255,255,.4),
+    inset 0 -14px 20px rgba(90,10,60,.3)!important}
+.mode-card:active{transform:perspective(600px) rotateX(0deg) translateY(8px) scale(.97)!important;
+  box-shadow:0 2px 0 var(--btn-edge,#a3135f),0 10px 20px rgba(190,40,110,.35),
+    inset 0 2px 0 rgba(255,255,255,.8)!important}
+.mc-classic{--btn-edge:#b0125f;background:linear-gradient(165deg,#ffd1e6,#ff5fa8 55%,#e91e7f)!important}
+.mc-quick{--btn-edge:#b85c14;background:linear-gradient(165deg,#ffe0b3,#ff9e57 55%,#f06a1d)!important}
+.mc-master{--btn-edge:#5e35b1;background:linear-gradient(165deg,#ecd1ff,#b06bff 55%,#7c3aed)!important}
+.mc-arrow{--btn-edge:#14713c;background:linear-gradient(165deg,#c2f2d8,#3ecf7f 55%,#159947)!important}
+.mode-card .mc-icon{display:flex;align-items:center;justify-content:center;
+  width:74px;height:74px;margin:0 auto 10px;font-size:40px;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,#fff 0%,rgba(255,255,255,.75) 34%,rgba(255,255,255,.22) 72%);
+  border:2.5px solid rgba(255,235,210,.95);
+  box-shadow:0 8px 16px rgba(90,10,60,.35),inset 0 3px 0 #fff,inset 0 -8px 12px rgba(90,10,60,.22);
+  text-shadow:0 3px 6px rgba(90,10,60,.4)}
+.mode-card b{font-size:19px;text-shadow:0 2px 0 rgba(90,10,60,.45)}
+.mode-card small{font-size:12px}
+/* Bottom nav: 3D pill buttons, active utha hua glossy */
+#bottom-nav{gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+  border-radius:28px 28px 0 0;
+  box-shadow:0 -14px 34px rgba(190,40,110,.3),inset 0 2px 0 #fff}
+#bottom-nav button{border-radius:999px!important;padding:9px 2px 7px;opacity:1;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,214,234,.75));
+  border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 5px 0 rgba(214,120,165,.55),0 12px 20px rgba(190,40,110,.22),
+    inset 0 2px 0 #fff,inset 0 -6px 10px rgba(214,51,132,.18);
+  transition:transform .1s ease,box-shadow .1s ease}
+#bottom-nav button:active{transform:translateY(4px);
+  box-shadow:0 1px 0 rgba(214,120,165,.55),inset 0 2px 0 #fff}
+#bottom-nav button.nav-active{transform:translateY(-7px) scale(1.05);color:#fff;
+  background:linear-gradient(180deg,#ffb3d9,#ff2e8f 62%,#d81b72);
+  border:2.5px solid rgba(255,235,210,.98);
+  box-shadow:0 9px 0 #9c0e57,0 20px 32px rgba(233,30,127,.5),
+    inset 0 3px 0 rgba(255,255,255,.95),inset 0 -8px 14px rgba(120,10,70,.3);
+  text-shadow:0 2px 0 rgba(120,10,70,.45)}
+#bottom-nav button.nav-active::after{left:34%;right:34%;bottom:3px;height:4px;
+  background:linear-gradient(90deg,#ffe3b3,#e8a17c)}
+#bottom-nav button span{filter:drop-shadow(0 3px 3px rgba(120,10,70,.35))}
+/* Board wale buttons */
+#btn-roll{border-radius:999px!important;padding:20px 30px!important;font-size:22px!important;font-weight:900;
+  --btn-edge:#9c0e57;
+  background:linear-gradient(180deg,#ffb3d9 0%,#ff5fa8 34%,#ff2e8f 64%,#d81b72 100%)!important}
+.star-btn{border-radius:999px!important;padding:16px 10px!important;font-weight:900;--btn-edge:#9c0e57;
+  background:linear-gradient(180deg,#ffb3d9,#ff2e8f 64%,#d81b72)!important;color:#fff}
+.icon-btn{border-radius:50%!important;width:48px;height:48px;--btn-edge:#d87ba9;
+  background:linear-gradient(180deg,#fff,#ffd9ea)!important;color:#c2185b;
+  box-shadow:0 6px 0 #d87ba9,0 14px 24px rgba(190,40,110,.35),
+    inset 0 3px 0 #fff,inset 0 -7px 12px rgba(214,51,132,.22)!important}
+.magic-btn{border-radius:999px!important;font-weight:800;--btn-edge:#d87ba9;
+  background:linear-gradient(180deg,#fff,#ffd9ea)!important;color:#c2185b}
+.shop-buy{border-radius:999px!important;font-weight:900;--btn-edge:#b85c14;
+  background:linear-gradient(180deg,#ffe9b3,#ffc93d 55%,#ff9e2c)!important;color:#6d3a00}
+.shop-buy.equipped{--btn-edge:#1e7a2e;background:linear-gradient(180deg,#b8f2a8,#4cc94f 60%,#2e9e3a)!important;color:#fff}
+.shop-buy.owned{--btn-edge:#e59ec2;background:linear-gradient(180deg,#fff,#ffe3f0)!important;color:#9c3a6b}
+.seg button{border-radius:999px!important;font-weight:800;--btn-edge:#e59ec2;
+  background:linear-gradient(180deg,#fff,#ffe3f0)!important;color:#9c3a6b}
+.seg button.on{--btn-edge:#9c0e57;color:#fff;
+  background:linear-gradient(180deg,#ffb3d9,#ff2e8f 64%,#d81b72)!important}
+.chat-quick button,.chat-send{border-radius:999px!important;font-weight:800;--btn-edge:#e59ec2;
+  background:linear-gradient(180deg,#fff,#ffe3f0)!important;color:#c2185b}
+.avatar-row button{border-radius:50%!important;--btn-edge:#e59ec2;
+  background:linear-gradient(180deg,#fff,#ffe3f0)!important}
+/* Coins/gems pills bhi 3D */
+.coins-pill{border-radius:999px;outline:1.5px solid rgba(232,161,124,.7);outline-offset:-4px;
+  box-shadow:0 6px 0 rgba(200,120,60,.45),0 14px 24px rgba(190,40,110,.3),
+    inset 0 3px 0 #fff,inset 0 -7px 12px rgba(214,51,132,.2)!important}
+/* Low-end: depth barkarar, bhaari shine/blur band */
+body.low-end .big-btn::after,body.low-end .star-btn::after,
+body.low-end #btn-roll::after,body.low-end .mode-card::after{display:none}
+body.low-end .big-btn,body.low-end .mode-card,body.low-end #btn-roll,body.low-end .star-btn{
+  box-shadow:0 6px 0 var(--btn-edge,#a3135f),inset 0 2px 0 rgba(255,255,255,.9)!important}
+body.low-end .mode-card{transform:none}
