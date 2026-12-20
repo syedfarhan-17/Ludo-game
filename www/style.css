@@ -2060,3 +2060,39 @@ body.low-end #board-wrap.board-skinned{box-shadow:0 0 0 3px var(--board-frame)}
   50%{transform:translate(-50%,-88%) scale(1.15)}}
 body.low-end #board .cell.track,body.low-end #board .cell[class*="home-"]{
   box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)!important}
+
+/* ===== v5.19 Original walay STAR (Farhan ki picture jaisay) =====
+   Safe dabbon par BARA rang wala star, konay mein chhota icon badge.
+   Yard ke 4 slots: rang wala daira + safed star (original jaisa). */
+#board .cell.safe-cell{display:flex;align-items:center;justify-content:center}
+#board .cell .safe-star-mark{
+  font-size:clamp(24px,6.8vw,42px);line-height:.9;font-weight:900;pointer-events:none;
+  color:var(--safe-ring,#c97b9c);
+  -webkit-text-stroke:2px #5b4356;
+  text-shadow:0 2px 0 rgba(91,67,86,.85),0 3px 5px rgba(40,20,40,.45),inset 0 0 0 #fff;
+  filter:drop-shadow(0 1px 0 #fff);
+}
+#board .cell.safe-start .safe-star-mark{color:#ffffff;-webkit-text-stroke:2px #5b4356}
+#board .cell.safe-pink{--safe-ring:#c97b9c}
+#board .cell.safe-green{--safe-ring:#7fa653}
+#board .cell.safe-yellow{--safe-ring:#dfb84a}
+#board .cell.safe-cyan{--safe-ring:#9b7ed9}
+#board .cell .safe-icon-badge{
+  position:absolute;right:0;top:0;font-size:clamp(10px,2.8vw,16px);line-height:1;
+  pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));z-index:2}
+#board .cell .safe-arrow{font-size:13px;font-weight:900;right:2px;bottom:0;z-index:2}
+/* Yard slots: original jaisa rang wala daira, andar safed star */
+#board .yard-slot{
+  display:flex!important;align-items:center;justify-content:center;
+  border:3px solid #5b4356!important;
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.65),inset 0 -4px 6px rgba(0,0,0,.28),
+    0 2px 5px rgba(60,30,60,.4)!important;
+}
+#board .yard-slot-pink{background:radial-gradient(circle at 38% 30%,#e8b7cb,#c97b9c 72%)!important}
+#board .yard-slot-green{background:radial-gradient(circle at 38% 30%,#c2d69c,#7fa653 72%)!important}
+#board .yard-slot-yellow{background:radial-gradient(circle at 38% 30%,#f6e29a,#dfb84a 72%)!important}
+#board .yard-slot-cyan{background:radial-gradient(circle at 38% 30%,#d3c2f2,#9b7ed9 72%)!important}
+#board .yard-slot-star{
+  color:#fff;font-size:clamp(16px,4.6vw,28px);line-height:1;font-weight:900;pointer-events:none;
+  -webkit-text-stroke:1.5px #5b4356;text-shadow:0 2px 3px rgba(40,20,40,.55)}
+body.low-end #board .cell .safe-star-mark{text-shadow:0 1px 0 rgba(91,67,86,.8)}
