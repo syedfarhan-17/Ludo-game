@@ -752,3 +752,26 @@ body.low-end #screen-game{background:#37206e}
 .mode-card{transition:transform .18s}
 .mode-card:active{transform:scale(.95)}
 body.low-end #board,body.low-end .game-title,body.low-end #btn-roll::after{animation:none!important}
+
+/* ===== v4.5 Latest Premium Design + Swipe ===== */
+:root{--glass:rgba(255,255,255,.10);--glass-brd:rgba(255,255,255,.22);--radius:22px}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;letter-spacing:.2px}
+.card,.mode-card,.event-card,.shop-row,.lb-row{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid var(--glass-brd);border-radius:var(--radius);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.big-btn{border-radius:18px;box-shadow:0 8px 22px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s ease,filter .15s ease}
+.big-btn:active{transform:scale(.97)}
+.mode-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:6px 4px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mode-cards::-webkit-scrollbar{display:none}
+.mode-card{scroll-snap-align:center;min-width:128px;flex:0 0 auto}
+#bottom-nav{background:linear-gradient(180deg,rgba(30,20,70,.72),rgba(16,10,44,.92));backdrop-filter:blur(16px);border-top:1px solid var(--glass-brd);border-radius:22px 22px 0 0}
+#bottom-nav button{position:relative;border-radius:16px;transition:all .2s ease;opacity:.75}
+#bottom-nav button.nav-active{opacity:1;background:linear-gradient(145deg,rgba(255,213,79,.28),rgba(255,87,34,.22));transform:translateY(-4px)}
+#bottom-nav button.nav-active::after{content:'';position:absolute;left:30%;right:30%;bottom:4px;height:3px;border-radius:3px;background:linear-gradient(90deg,#ffd54f,#ff7043)}
+.screen.active{animation:screenIn .28s ease}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide-left{animation:slideLeft .3s ease!important}
+.slide-right{animation:slideRight .3s ease!important}
+@keyframes slideLeft{from{opacity:.4;transform:translateX(56px)}to{opacity:1;transform:none}}
+@keyframes slideRight{from{opacity:.4;transform:translateX(-56px)}to{opacity:1;transform:none}}
+.logo h1{background:linear-gradient(90deg,#ffd54f,#ff8a65,#ba68c8,#4fc3f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.low-end .card,body.low-end .mode-card,body.low-end #bottom-nav{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+body.low-end .screen.active,body.low-end .slide-left,body.low-end .slide-right{animation:none}
