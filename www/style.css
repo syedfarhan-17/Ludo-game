@@ -2297,3 +2297,83 @@ body.low-end #board-wrap::before,body.low-end #board-wrap::after{animation:none}
 .token.token-model{width:6.5%!important}
 body.low-end #board{box-shadow:0 12px 26px rgba(150,80,150,.45)!important}
 body.low-end .token{filter:drop-shadow(0 3px 3px rgba(80,35,85,.5))!important}
+
+/* ===== v5.22 Board saaf fix (Farhan screenshot) =====
+   Center medallion sirf center 3x3 ke andar, track khane na dhake.
+   Safe khane par sirf bara gold star. Goti dabbe center, sahi size.
+   Tokens layer board ke cells wale hisse se exact mile. */
+#board .board-center{
+  left:40%!important;top:40%!important;width:20%!important;height:20%!important;
+  border-radius:18%!important;border:3px solid #ffffff!important;
+  font-size:clamp(22px,6vw,38px)!important;z-index:2!important;
+  box-shadow:inset 0 0 0 2px rgba(217,164,65,.9),inset 0 5px 12px rgba(255,255,255,.8),
+    inset 0 -8px 16px rgba(90,40,90,.3),0 4px 10px rgba(120,60,120,.4)!important;
+}
+#board .cell .safe-icon-badge,#board .cell .safe-arrow{display:none!important}
+#board .cell.safe-cell{display:flex!important;align-items:center;justify-content:center}
+#board .cell .safe-star-mark{
+  font-size:clamp(20px,5.6vw,34px)!important;line-height:1!important;color:#f5b93e!important;
+  -webkit-text-stroke:1.2px #9c6a12!important;
+  text-shadow:0 2px 0 rgba(150,100,20,.7),0 0 10px rgba(255,205,80,.9)!important}
+#board .cell.safe-start .safe-star-mark{color:#ffffff!important;
+  -webkit-text-stroke:1.2px rgba(90,50,90,.8)!important;
+  text-shadow:0 2px 3px rgba(90,40,90,.55)!important}
+/* Board padding 11 + border 10 = 21: tokens layer wahi se shuru */
+#tokens{inset:21px!important;pointer-events:none}
+#tokens .token{pointer-events:auto}
+#board-wrap.board-skinned #tokens{inset:35px!important}
+.token{width:5.2%!important}
+.token.token-model{width:5.5%!important}
+
+/* ===== v5.22b Sab kuch design picture jaisa 3D glossy =====
+   Frame/yards/tiles/stars/center/sockets sab glossy 3D,
+   lekin center chhota (3x3), khane saaf, clutter nahi. */
+#board{
+  border:12px solid transparent!important;border-radius:38px!important;
+  background:
+    radial-gradient(130% 95% at 18% 0%,rgba(255,255,255,.98),transparent 55%) padding-box,
+    linear-gradient(160deg,#fffef9,#fdf1f6 40%,#f0e9fd 70%,#e9f6e4) padding-box,
+    linear-gradient(135deg,#ffd1e8,#c9b8ff 22%,#8fe8dc 46%,#ffe9a8 70%,#ffb7d9 90%,#a8d8ff) border-box!important;
+  box-shadow:0 34px 60px rgba(150,80,150,.55),0 12px 26px rgba(120,60,130,.4),
+    0 0 0 3px rgba(255,255,255,.98),0 0 52px rgba(255,183,220,.9),
+    inset 0 4px 14px #fff,inset 0 -16px 30px rgba(201,123,156,.25),
+    inset 0 0 0 2px rgba(217,164,65,.55)!important}
+#board .yard-box{
+  box-shadow:inset 0 10px 20px rgba(255,255,255,.98),inset 0 -26px 38px rgba(90,40,90,.34),
+    inset 10px 0 26px rgba(255,255,255,.55),inset -12px 0 28px rgba(255,183,220,.4),
+    0 14px 28px rgba(120,60,120,.5),0 0 0 2px rgba(217,164,65,.6),
+    0 0 32px rgba(255,183,220,.65)!important}
+#board .yard-slot{
+  border:6px solid #ffffff!important;
+  background:radial-gradient(circle at 50% 36%,#ffffff 0 40%,rgba(255,255,255,.7) 58%,rgba(120,70,120,.38) 100%)!important;
+  box-shadow:inset 0 6px 12px rgba(120,70,120,.5),inset 0 -5px 9px rgba(255,255,255,.98),
+    0 0 0 2px rgba(217,164,65,.65),0 8px 16px rgba(90,40,90,.55),
+    0 0 16px rgba(255,255,255,.75)!important}
+#board .cell.track{
+  background:linear-gradient(180deg,#ffffff 0%,#fffcf6 34%,#fdf3e6 62%,#f3e2cf 86%,#e6cdb2 100%)!important;
+  box-shadow:inset 0 4px 0 #fff,inset 0 -7px 0 rgba(190,140,140,.5),
+    inset 4px 0 0 rgba(255,255,255,.9),inset -3px 0 0 rgba(210,170,170,.4),
+    0 5px 8px rgba(120,70,120,.42)!important}
+#board .cell[class*="home-"]{
+  box-shadow:inset 0 5px 0 rgba(255,255,255,.98),inset 0 -8px 0 rgba(90,40,90,.4),
+    inset 4px 0 0 rgba(255,255,255,.7),0 5px 9px rgba(120,70,120,.48)!important}
+#board .cell.safe-star{
+  background:radial-gradient(circle at 50% 32%,#ffffff,#fff3cf 72%,#ffd97a)!important;
+  box-shadow:inset 0 4px 0 #fff,inset 0 -7px 0 rgba(190,140,60,.5),
+    0 0 20px rgba(255,205,80,1),0 5px 9px rgba(120,70,120,.45)!important}
+#board .cell .safe-star-mark{
+  background:linear-gradient(180deg,#ffe9a8,#f5b93e 55%,#d98f16);
+  -webkit-background-clip:text;background-clip:text;
+  text-shadow:none!important;filter:drop-shadow(0 2px 0 rgba(150,100,20,.85)) drop-shadow(0 0 8px rgba(255,205,80,.95))}
+#board .cell.safe-start .safe-star-mark{background:none;-webkit-background-clip:initial;background-clip:initial;
+  filter:drop-shadow(0 2px 3px rgba(90,40,90,.6))}
+#board .board-center{
+  left:40%!important;top:40%!important;width:20%!important;height:20%!important;
+  box-shadow:inset 0 0 0 3px rgba(217,164,65,.95),inset 0 10px 20px rgba(255,255,255,.9),
+    inset 0 -14px 24px rgba(90,40,90,.4),0 8px 18px rgba(120,60,120,.55),
+    0 0 26px rgba(255,205,80,.85)!important}
+.token{filter:drop-shadow(0 8px 6px rgba(80,35,85,.65)) drop-shadow(0 0 9px rgba(255,255,255,.65))!important}
+body.low-end #board,body.low-end #board .yard-box,body.low-end #board .cell.track{box-shadow:0 6px 14px rgba(150,80,150,.4)!important}
+/* frame 12px ho gaya: tokens layer cells se exact mile */
+#tokens{inset:23px!important}
+#board-wrap.board-skinned #tokens{inset:37px!important}
