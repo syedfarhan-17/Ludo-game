@@ -1902,3 +1902,8 @@ button{touch-action:manipulation}
 #toast{pointer-events:none!important}
 #win-overlay.hidden{display:none!important;pointer-events:none!important}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* v5.11 click fix: sajawati paratein click na roken, button upar rahen */
+#bg,.board-space::before,.hero-color-icons,.crystal-dice,.logo,.board-space img{pointer-events:none!important}
+#screen-menu button,#bottom-nav button{position:relative;z-index:10;pointer-events:auto!important}
+#bottom-nav{z-index:60}
