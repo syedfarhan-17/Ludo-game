@@ -199,23 +199,20 @@
   .cell.diamond::after{content:"";width:31%;height:31%;transform:rotate(45deg);
     border:1.4px solid rgba(146,108,24,.58);background:rgba(212,175,55,.16);
     box-shadow:inset 0 0 0 2px rgba(255,250,235,.5)}
-  .cell.start-mauve{background:linear-gradient(145deg,#f3c6da,#c97b9c)}
-  .cell.start-matcha{background:linear-gradient(145deg,#d7e8b8,#7fa653)}
-  .cell.start-butter{background:linear-gradient(145deg,#f8e7ac,#dfb84a)}
-  .cell.start-lavender{background:linear-gradient(145deg,#ddd0f7,#9b7ed9)}
+  /* start cells AND arm safe-star cells: cell background carries the side
+     pastel colour (Farhan: dabba colour karo, star safed rakho) */
+  .cell.start-mauve,.cell.safe-mauve{background:linear-gradient(145deg,#c97b9c,#9e4f73)}
+  .cell.start-matcha,.cell.safe-matcha{background:linear-gradient(145deg,#7fa653,#5d7f36)}
+  .cell.start-butter,.cell.safe-butter{background:linear-gradient(145deg,#dfb84a,#b98f24)}
+  .cell.start-lavender,.cell.safe-lavender{background:linear-gradient(145deg,#9b7ed9,#7557b8)}
   .cell.home-mauve{background:linear-gradient(145deg,#f3c6da,#c97b9c)}
   .cell.home-matcha{background:linear-gradient(145deg,#d7e8b8,#7fa653)}
   .cell.home-butter{background:linear-gradient(145deg,#f8e7ac,#dfb84a)}
   .cell.home-lavender{background:linear-gradient(145deg,#ddd0f7,#9b7ed9)}
-  .cell .star{color:#b8860b;font-size:15px;line-height:1;
+  /* star glyph stays white on every coloured safe/start cell (Farhan) */
+  .cell .star{color:#fff8e1;font-size:15px;line-height:1;
     text-shadow:0 0 2px #fff8e1,0 1px 0 rgba(122,90,8,.75),0 0 5px rgba(255,248,225,.9);
     -webkit-text-stroke:.45px rgba(122,90,8,.55)}
-  /* arm safe stars filled with that side's player pastel colour (Farhan) */
-  .cell .star-mauve{color:#c97b9c}
-  .cell .star-matcha{color:#7fa653}
-  .cell .star-butter{color:#dfb84a}
-  .cell .star-lavender{color:#9b7ed9}
-  .cell .star-start{color:#fff8e1}
   .cell .arrow{font-size:12px;font-weight:800;line-height:1}
   .yard{position:absolute;width:calc(600%/15);height:calc(600%/15)}
   .yard .inner{position:absolute;inset:12%;border-radius:10px;
@@ -529,10 +526,11 @@
     [13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
   const STARTS={mauve:0,matcha:13,butter:26,lavender:39};
   const SAFE=new Set([0,8,13,21,26,34,39,47]);
-  // Non-start safe stars take the colour of their arm/side (adjacent home
-  // column + yard): 8=top arm Matcha, 21=right arm Butter,
-  // 34=bottom arm Lavender, 47=left arm Mauve (logical; view rotation
-  // carries star and side together, so the match holds on every device).
+  // Non-start safe-star CELLS take the background colour of their arm/side
+  // (adjacent home column + yard), star glyph stays white like start cells:
+  // 8=top arm Matcha, 21=right arm Butter, 34=bottom arm Lavender,
+  // 47=left arm Mauve (logical; view rotation carries cell and side
+  // together, so the match holds on every device).
   const SAFE_STAR_COLOR={8:'matcha',21:'butter',34:'lavender',47:'mauve'};
   const HOME_COL={mauve:[[7,1],[7,2],[7,3],[7,4],[7,5]],matcha:[[1,7],[2,7],[3,7],[4,7],[5,7]],
     butter:[[7,13],[7,12],[7,11],[7,10],[7,9]],lavender:[[13,7],[12,7],[11,7],[10,7],[9,7]]};
@@ -550,9 +548,9 @@
   }
   TRACK.forEach(([r,c],i)=>{
     let cls='';for(const col in STARTS)if(STARTS[col]===i)cls='start-'+col;
+    if(SAFE.has(i)&&!cls)cls='safe-'+SAFE_STAR_COLOR[i];
     let inner='';
-    if(SAFE.has(i)&&!cls)inner='<span class="star star-'+SAFE_STAR_COLOR[i]+'" data-safe-star="'+SAFE_STAR_COLOR[i]+'">&#9733;</span>';
-    if(cls)inner='<span class="star star-start" data-safe-star="start">&#9733;</span>';
+    if(SAFE.has(i))inner='<span class="star" data-safe-star="'+(SAFE_STAR_COLOR[i]||'start')+'">&#9733;</span>';
     const key=r+','+c;
     if(ARROWS[key])inner='<span class="arrow" style="color:'+ARROWS[key][1]+'">'+ARROWS[key][0]+'</span>';
     const cellEl=addCell(r,c,cls||(inner||(r+c)%2?'':'diamond'),inner,i);
