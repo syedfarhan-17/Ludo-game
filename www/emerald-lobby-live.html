@@ -359,7 +359,7 @@
      scale the layout to the actual device frame. Approved 390x844 look
      is preserved: caps below only bite on shorter/narrower screens. */
   .phone{container-type:size}
-  .board-wrap{width:min(420px,calc(100cqw - 8px),calc(100cqh - 312px))}
+  .board-wrap{width:min(420px,calc(100cqw - 8px),calc(100cqh - 268px))}
   .turn-dice{width:clamp(48px,15cqw,60px);height:clamp(48px,15cqw,60px)}
   .turn-dice[data-corner="tl"],.turn-dice[data-corner="bl"]{left:calc(min(112px,30cqw) + 32px)}
   .turn-dice[data-corner="tr"],.turn-dice[data-corner="br"]{left:calc(100% - min(112px,30cqw) - 32px)}
@@ -380,7 +380,7 @@
 
   /* short screens: small phones + landscape tablets (height <= 820) */
   @media(max-height:820px){
-    .board-wrap{width:min(420px,calc(100cqw - 8px),calc(100cqh - 238px));
+    .board-wrap{width:min(420px,calc(100cqw - 8px),calc(100cqh - 208px));
       margin-top:46px;margin-bottom:100px}
     .board-screen{padding-top:8px}
     .icon-btn{width:34px;height:34px}
@@ -447,21 +447,32 @@
     box-shadow:0 5px 12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22)}
   .you-actions button svg{width:16px;height:16px}
   .you-actions button span{font-size:15px;line-height:1}
-  .redo-btn{position:absolute;z-index:9;bottom:6px;
-    left:calc(min(112px,30cqw) + 56px);width:clamp(62px,20cqw,88px);
-    padding:5px 4px 6px;border-radius:13px;text-align:center;line-height:1.15;
+  /* REDO: small icon-only circular button beside dice (Farhan), tiny
+     diamond-cost badge; shown ONLY for main/device player (You) */
+  .redo-btn{position:absolute;z-index:9;bottom:14px;
+    left:calc(min(112px,30cqw) + 64px);
+    width:clamp(36px,10.5cqw,42px);height:clamp(36px,10.5cqw,42px);
+    border-radius:50%;display:grid;place-items:center;padding:0;
     background:linear-gradient(180deg,rgba(40,40,48,.97),rgba(16,16,20,.98));
-    border:1.5px solid rgba(212,175,55,.65);color:#ffeec0;
-    box-shadow:0 6px 15px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2);
-    opacity:.45;filter:grayscale(.5);transition:opacity .25s,filter .25s,box-shadow .25s}
-  .redo-btn .r1{display:block;font-size:12px;font-weight:800;letter-spacing:.8px}
-  .redo-btn .r2{display:block;font-size:10px;font-weight:700;color:#bfe3ff;margin-top:1px}
-  .redo-btn .r3{display:block;font-size:9px;font-weight:600;color:#e9dcb4;margin-top:1px}
+    border:1.5px solid rgba(212,175,55,.8);color:#ffeec0;
+    box-shadow:0 6px 15px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25);
+    opacity:.55;filter:grayscale(.4);transition:opacity .25s,filter .25s,box-shadow .25s}
+  .redo-btn svg{width:55%;height:55%}
+  .redo-btn .redo-cost{position:absolute;right:-9px;bottom:-7px;white-space:nowrap;
+    font-size:9px;font-weight:800;color:#dff2ff;line-height:1;
+    background:linear-gradient(180deg,#2b3a4a,#141c26);
+    border:1px solid rgba(160,215,255,.85);border-radius:999px;padding:2.5px 5px;
+    box-shadow:0 3px 8px rgba(0,0,0,.6)}
   .redo-btn.ready{opacity:1;filter:none;border-color:#ffe9a8;
-    box-shadow:0 0 16px rgba(242,201,76,.75),0 6px 15px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3);
+    box-shadow:0 0 16px rgba(242,201,76,.8),0 6px 15px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3);
     animation:redoPulse 1s ease-in-out infinite}
-  @keyframes redoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-  .prize-row{margin-top:0}
+  @keyframes redoPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+  /* header prize info (moved from bottom pills, Farhan) */
+  .b-title .header-prize{white-space:nowrap;font-size:clamp(9px,2.9cqw,11.5px);font-weight:700;
+    color:#e9dcb4;letter-spacing:.3px}
+  .b-title .header-prize b{color:#f2c94c}
+  /* freed bottom space: centre stage vertically, no big empty gap */
+  .board-stage{margin-top:auto;margin-bottom:auto}
   /* side panels (chat / emoji) */
   .panel-backdrop{position:absolute;inset:0;z-index:18;background:rgba(0,0,0,.55);
     opacity:0;pointer-events:none;transition:opacity .3s}
@@ -610,7 +621,7 @@
       <button class="icon-btn" id="backBtn" aria-label="Back to Lobby">
         <svg viewBox="0 0 24 24" fill="none" stroke="#e8c766" stroke-width="2.6" stroke-linecap="round"><path d="M15 4l-8 8 8 8"/></svg>
       </button>
-      <div class="b-title"><div class="t">LUDO ROYAL</div><div class="s">Room 5821 &bull; Classic</div></div>
+      <div class="b-title"><div class="t">LUDO ROYAL</div><div class="s header-prize">&#127942; <b>5,000</b> &bull; Classic &bull; 4 Players</div></div>
       <button class="icon-btn" aria-label="Pause">
         <svg viewBox="0 0 24 24" fill="#e8c766"><rect x="6" y="4" width="4.4" height="16" rx="1.4"/><rect x="13.6" y="4" width="4.4" height="16" rx="1.4"/></svg>
       </button>
@@ -648,19 +659,13 @@
         </svg>
         <span class="dice-scene"><span class="dice-pulse"><span class="dice" id="dice" style="display:block"></span></span></span>
       </button>
-      <button class="redo-btn" id="redoBtn" aria-label="Redo roll with diamonds" disabled>
-        <span class="r1">&#8635; REDO</span>
-        <span class="r2" id="redoCost">&#128142; 2</span>
-        <span class="r3" id="diamondBal">Bal &#128142; 86</span>
+      <button class="redo-btn" id="redoBtn" aria-label="Redo roll with diamonds" title="Redo" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffe9a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v5h-5"/></svg>
+        <span class="redo-cost" id="redoCost">&#128142;2</span>
       </button>
       <div class="float-emoji" id="floatEmoji"></div>
     </div>
 
-    
-    <div class="prize-row">
-      <div class="prize">&#127942; Prize Pool&nbsp;<b>5,000 coins</b></div>
-      <div class="prize" style="flex:0 0 auto">&#127922; Classic &bull; 4 Players</div>
-    </div>
 
   </section>
 
@@ -935,9 +940,12 @@
   let diamonds=86,redoCost=2,redoAvailable=false;
   const redoBtn=document.getElementById('redoBtn');
   function updateRedo(){
-    document.getElementById('redoCost').innerHTML='\u{1F48E} '+redoCost;
-    document.getElementById('diamondBal').innerHTML='Bal \u{1F48E} '+diamonds;
+    document.getElementById('redoCost').innerHTML='\u{1F48E}'+redoCost;
     const gemsEl=document.getElementById('gems');if(gemsEl)gemsEl.textContent=diamonds;
+    /* Farhan: redo sirf main/device player ko show ho, baqion ko bilkul nahi */
+    redoBtn.style.display=(turnIdx===0)?'grid':'none';
+    redoBtn.title='Redo \u00B7 \u{1F48E}'+redoCost+' \u00B7 Balance \u{1F48E}'+diamonds;
+    redoBtn.setAttribute('aria-label','Redo roll, cost '+redoCost+' diamonds, balance '+diamonds);
     const ready=redoAvailable&&turnIdx===0&&diamonds>=redoCost;
     redoBtn.disabled=!ready;
     redoBtn.classList.toggle('ready',ready);
@@ -982,7 +990,8 @@
     forceRoll(n){forcedRoll=n;},
     state:()=>({turn:turnIdx,corner:turnDice.dataset.corner,rolling,
       auto:PLAYERS.map(p=>p.auto),face:+dice.dataset.face,
-      diamonds,redoCost,redoAvailable,redoDisabled:redoBtn.disabled})
+      diamonds,redoCost,redoAvailable,redoDisabled:redoBtn.disabled,
+      redoVisible:redoBtn.style.display!=='none'&&getComputedStyle(redoBtn).display!=='none'})
   };
 
   // navigation Lobby <-> Board
