@@ -475,6 +475,36 @@
   .b-title .header-prize b{color:#f2c94c}
   /* freed bottom space: centre stage vertically, no big empty gap */
   .board-stage{margin-top:auto;margin-bottom:auto}
+  /* ---------- Farhan alignment fix: chaaron corner profiles symmetric,
+     dice profile ke centre ke barabar ----------
+     Root cause: You ke block mein Chat/Emoji buttons extra height lete
+     thay, is liye bottom-anchored RaviKing baqion se bahut neeche tha;
+     dice bhi fixed offset par profile centre se neeche tha. Ab har
+     profile block ki height uniform hai (fixed pill height, TURN badge
+     height nahi badhata), Chat/Emoji block ke neeche absolute hain,
+     bottom dono corners ek hi baseline par hain, aur dice/redo ka
+     centre profile block ke centre se formula se bandha hai. */
+  .board-stage{--ava:clamp(44px,14cqw,56px);--pill-h:32px;
+    --profile-h:calc(var(--ava) + var(--pill-h) - 9px)}
+  .corner-player{height:var(--profile-h)}
+  .corner-player .ava{width:var(--ava);height:var(--ava)}
+  .corner-player .name-pill{width:100%;max-width:none;height:var(--pill-h);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding-top:2px;padding-bottom:2px}
+  .turn-badge{margin:0 0 1px;transform:translateX(-10px)}
+  .corner-player .badge{right:-10px;min-width:24px;padding:0 4px;font-size:10px}
+  .corner-player.bl,.corner-player.br{bottom:39px}
+  .you-actions{position:absolute;top:calc(100% + 7px);left:50%;
+    transform:translateX(-50%);margin-top:0;width:max-content}
+  .turn-dice[data-corner="tl"],.turn-dice[data-corner="tr"]{
+    top:calc(-8px + var(--profile-h) / 2)}
+  .turn-dice[data-corner="bl"],.turn-dice[data-corner="br"]{
+    top:calc(100% - 39px - var(--profile-h) / 2)}
+  .redo-btn{bottom:auto;top:calc(100% - 39px - var(--profile-h) / 2);
+    transform:translateY(-50%)}
+  .redo-btn:active{transform:translateY(-50%) scale(.96)}
+  @keyframes redoPulse{0%,100%{transform:translateY(-50%) scale(1)}
+    50%{transform:translateY(-50%) scale(1.08)}}
   /* side panels (chat / emoji) */
   .panel-backdrop{position:absolute;inset:0;z-index:18;background:rgba(0,0,0,.55);
     opacity:0;pointer-events:none;transition:opacity .3s}
