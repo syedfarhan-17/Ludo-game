@@ -1439,6 +1439,134 @@
     .lobby-screen .play{width:min(92%,340px,54cqh)}
     .nav.lobby-nav{width:min(calc(100% - 20px),54cqh)}
   }
+  /* ===== Small clear scene v2 (Farhan: "size chota krdo ta ky sab
+     wazy ho aur device pr bilkul wazy zahir ho") =====
+     Poora scene noticeably chhota: frame width viewport width AUR
+     height dono se bandhi hai (0.46 ratio), height 100dvh-32 max,
+     har taraf generous margin + gold frame. Andar paddings/fonts/
+     buttons mazeed ~10% compact fluid hain taake Lobby/Shop/
+     Selection/Board sab kuch bina scroll, bina half-cut, frame ke
+     andar >=8px margin ke saath wazeh nazar aye — chhota mobile ho
+     ya desktop ki short height. */
+  body{padding:16px}
+  .phone{width:min(90vw,390px,calc((100dvh - 32px)*0.46));
+    height:min(844px,calc(100dvh - 32px));
+    max-height:calc(100dvh - 32px);border-radius:28px;margin:auto}
+  .screen{padding:9px 12px 7px}
+  /* Lobby compact */
+  .lobby-screen{gap:clamp(5px,1cqh,10px);padding:clamp(7px,1.2cqh,10px) clamp(10px,3.4cqw,13px) clamp(6px,1cqh,9px)}
+  .lobby-screen .topbar{gap:6px}
+  .lobby-screen .avatar{width:clamp(32px,10cqw,42px)}
+  .lobby-screen .gear{width:clamp(28px,8.4cqw,34px)}
+  .lobby-screen .gear svg{width:16px;height:16px}
+  .lobby-screen .pill{font-size:clamp(10px,3cqw,11.5px);gap:3px;
+    padding:3px 3px 3px clamp(5px,1.6cqw,7px)}
+  .lobby-screen .pill svg{width:15px;height:15px}
+  .lobby-screen .pill .plus{width:17px;height:17px;font-size:12px}
+  .lobby-hero-art{width:min(96%,44cqh)}
+  .lobby-screen .cards{gap:clamp(7px,1.4cqh,11px)}
+  .lobby-screen .card,.lobby-screen .daily{width:min(100%,23.5cqh)}
+  .lobby-screen .daily .claim{bottom:6%;padding:3px clamp(10px,3.6cqw,15px);
+    font-size:clamp(9px,2.6cqw,10.5px)}
+  .lobby-screen .play{width:min(90%,330px,52cqh)}
+  .lobby-screen .play .word{font-size:clamp(23px,7cqw,31px)}
+  .lobby-screen .play .tri svg{width:clamp(18px,5.6cqw,25px)}
+  .nav.lobby-nav{width:calc(100% - 16px);margin:0 auto 8px;max-height:9.5cqh}
+  /* Shop compact: 3 rows har size par (320 par bhi), BUY kabhi half-cut nahi */
+  .shop-screen{padding:clamp(6px,1cqh,9px) clamp(9px,3.2cqw,12px) 0;gap:clamp(4px,.75cqh,6px)}
+  .shop-head{gap:clamp(5px,1.8cqw,8px)}
+  .shop-logo-img{height:clamp(27px,8.6cqw,37px)}
+  .shop-title{font-size:clamp(16px,5.2cqw,22px);padding-left:clamp(6px,2.2cqw,10px)}
+  .shop-head .pill{font-size:clamp(9.5px,2.9cqw,11.5px);padding:3px 3px 3px 5px}
+  .shop-tabs{gap:clamp(3px,1.3cqw,6px)}
+  .shop-tabs button{padding:3px 1px 2px;font-size:clamp(8.5px,2.6cqw,11px);line-height:1.15}
+  .shop-tabs button .t-ic{height:clamp(17px,5.8cqw,24px)}
+  .shop-deals{padding:1px clamp(9px,3.2cqw,12px);font-size:clamp(8.5px,2.6cqw,11px)}
+  .shop-banner{width:min(92%,34cqh,calc(100% - 16px));margin-inline:auto}
+  .shop-banner .buy-btn{right:6%;width:24%}
+  .shop-banner .price-pill{left:46%;width:22%}
+  .shop-banner .price-pill{font-size:clamp(9.5px,3cqw,13.5px)}
+  .shop-banner .buy-btn{font-size:clamp(10px,3.2cqw,14.5px)}
+  .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shop-card,.shop-card .card-row,.shop-card .price-pill,.shop-card .buy-btn{min-width:0}
+  .shop-grid,.shop-grid.rows3{--sgap:clamp(5px,.95cqh,8px);gap:var(--sgap);
+    grid-auto-rows:calc((100% - 2*var(--sgap))/3);
+    scroll-snap-type:y mandatory;scroll-padding-top:1px;padding:1px 0 0}
+  .shop-card{scroll-snap-align:start;padding-bottom:clamp(4px,.8cqh,7px)}
+  .shop-card .item-ic{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+  .shop-card h3{font-size:clamp(11px,3.5cqw,14.5px);margin-top:clamp(2px,.5cqh,4px)}
+  .shop-card .card-row{margin-top:clamp(2px,.55cqh,5px);padding:0 clamp(6px,2.2cqw,10px)}
+  .shop-card .price-pill{padding:2px 3px;font-size:clamp(9.5px,2.9cqw,12px)}
+  .shop-card .buy-btn{padding:clamp(3px,.65cqh,5px) 3px;font-size:clamp(10px,3.2cqw,13px)}
+  .shop-card .badge{top:5px;left:5px;font-size:clamp(8px,2.4cqw,10.5px);padding:1px 5px}
+  .shop-card .badge.off,.shop-card .badge.x2{left:auto;right:5px}
+  .shop-nav{margin:0 2px 8px;padding:3px 6px 4px}
+  .shop-nav button{font-size:clamp(9.5px,2.9cqw,11.5px)}
+  .shop-nav button .n-ic{height:clamp(29px,9cqw,39px);width:clamp(29px,9cqw,39px)}
+  .shop-nav button .n-ic img{height:clamp(20px,6.4cqw,27px)}
+  /* Selection compact */
+  .select-screen{padding:clamp(7px,1.3cqh,10px) clamp(10px,3.6cqw,13px)
+    calc(clamp(9px,1.6cqh,13px) + env(safe-area-inset-bottom))}
+  .sel-head{gap:8px}
+  .sel-head h2{font-size:clamp(17px,5.4cqw,23px);letter-spacing:3px}
+  #selBackBtn{width:clamp(31px,9.4cqw,35px)}
+  .sel-head .sel-spacer{width:clamp(31px,9.4cqw,35px)}
+  .sel-sub{font-size:10px;margin-top:1px}
+  .sel-label{margin:clamp(4px,.8cqh,7px) 2px clamp(2px,.5cqh,4px);
+    font-size:clamp(8.5px,2.5cqw,9.5px)}
+  .seg{gap:clamp(4px,1.5cqw,6px)}
+  .seg button{padding:clamp(5px,1cqh,7px) 3px;font-size:clamp(11px,3.2cqw,12.5px)}
+  .seat-row{padding:clamp(2.5px,.6cqh,4px) clamp(6px,2.2cqw,9px);
+    margin-bottom:clamp(2.5px,.6cqh,4px);gap:clamp(5px,2cqw,8px)}
+  .seat-row img{width:clamp(24px,7.8cqw,30px)}
+  .seat-row .seat-name{font-size:clamp(11px,3.2cqw,12.5px)}
+  .seat-row .seat-seg button,.seat-row .seat-fixed{
+    padding:clamp(3.5px,.7cqh,5px) clamp(6px,2.4cqw,9px);
+    font-size:clamp(9.5px,2.8cqw,10.5px)}
+  .colour-row{gap:clamp(4px,1.6cqw,6px)}
+  .colour-row button{padding:clamp(4px,.8cqh,6px) 2px;font-size:clamp(8.5px,2.5cqw,9.5px)}
+  .colour-row button .c-ic{font-size:clamp(14px,4.4cqw,17px)}
+  .sel-art{width:min(54%,210px,28cqh);max-height:12cqh;
+    margin:auto auto clamp(5px,1cqh,8px)}
+  .sel-start{width:min(90%,330px);max-height:10cqh;
+    font-size:clamp(15px,4.6cqw,19px)}
+  /* Board compact: profiles/board/chat-emoji frame ke andar margin ke saath */
+  .board-screen{padding:8px 9px calc(10px + env(safe-area-inset-bottom))}
+  .b-top{gap:6px}
+  .icon-btn{width:clamp(31px,9.4cqw,35px);height:auto;aspect-ratio:1}
+  .icon-btn svg{width:16px;height:16px}
+  .b-title .t{font-size:clamp(14px,4.6cqw,18px);letter-spacing:2px}
+  .b-title .header-prize{font-size:clamp(8.5px,2.7cqw,10.5px)}
+  .board-stage{--ava:clamp(38px,13cqw,50px);--pill-h:28px}
+  .corner-player{width:min(100px,29cqw)}
+  .corner-player.tl,.corner-player.bl{left:2px}
+  .corner-player.tr,.corner-player.br{right:2px}
+  .corner-player .pn{font-size:clamp(9.5px,2.9cqw,11px)}
+  .corner-player .badge{right:-6px;min-width:22px;height:22px;font-size:9.5px}
+  .board-wrap{width:min(380px,calc(100cqw - 18px),calc(100cqh - 240px));
+    margin-top:54px;margin-bottom:96px}
+  .turn-dice{width:clamp(42px,14cqw,54px);height:clamp(42px,14cqw,54px)}
+  .turn-dice[data-corner="tl"],.turn-dice[data-corner="bl"]{left:calc(min(100px,29cqw) + 28px)}
+  .turn-dice[data-corner="tr"],.turn-dice[data-corner="br"]{left:calc(100% - min(100px,29cqw) - 28px)}
+  .points-chips[data-corner="tl"],.points-chips[data-corner="bl"]{left:calc(min(100px,29cqw) + 80px)}
+  .points-chips[data-corner="tr"],.points-chips[data-corner="br"]{left:calc(100% - min(100px,29cqw) - 80px)}
+  .you-actions{gap:11px;top:calc(100% + 6px);transform:translateX(-42%)}
+  .you-actions button{width:36px;height:36px;border-radius:12px}
+  .you-actions button svg{width:19px;height:19px}
+  .you-actions button span{font-size:19px}
+  .shop-card .buy-btn{letter-spacing:.03em;font-size:clamp(9.5px,3cqw,12.5px)}
+  @container (max-width:290px){
+    .seat-row .seat-dot{display:none}
+    .seat-row img{width:22px}
+    .seat-row .seat-name{font-size:10px}
+    .seat-row .seat-seg{gap:3px}
+    .seat-row .seat-seg button,.seat-row .seat-fixed{padding:3px 4px;font-size:8.5px}
+    .shop-logo-img{height:24px}
+    .shop-title{font-size:14px}
+    .shop-head .pill{font-size:9px;gap:2px}
+    .shop-head .pill svg{width:13px;height:13px}
+    .shop-head .pill .plus{width:15px;height:15px;font-size:11px}
+  }
 </style>
 </head>
 <body>
