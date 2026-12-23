@@ -1986,6 +1986,37 @@
   .inv-card h3{flex:0 0 auto;min-height:0}
   .inv-card .inv-btn{flex:0 0 auto}
   .inv-card .inv-btn.purchased-btn{background:linear-gradient(180deg,#fff0b8,#e3b83e 55%,#9a7418)}
+
+  /* ===== HOME raised fix (Farhan): home button andar chala gaya tha.
+     Purana .shop-nav button{overflow:hidden} raised circle ko kaat raha tha.
+     Ab nav + buttons overflow visible, HOME circle nav bar se upar
+     saaf nazar aye, HOME label neeche nav ke andar clear. ===== */
+  .nav.lobby-nav,.shop-nav,.app-nav{overflow:visible!important;position:relative;z-index:6}
+  .nav.lobby-nav button,.shop-nav button,.app-nav button{overflow:visible!important;position:relative}
+  .nav.lobby-nav button.nav-home,.shop-nav button.nav-home,.app-nav button.nav-home{z-index:7}
+  .nav.lobby-nav button.nav-home .n-ic,.shop-nav button.nav-home .n-ic,
+  .app-nav button.nav-home .n-ic{
+    transform:translateY(-30px);position:relative;z-index:8;overflow:visible;
+    border:3px solid #fff3cf;
+    box-shadow:0 10px 22px rgba(0,0,0,.7),0 0 26px rgba(242,201,76,.9),
+      0 0 0 4px rgba(20,16,4,.85),inset 0 2px 0 #fff}
+  .nav.lobby-nav button.nav-home .n-lb,.shop-nav button.nav-home .n-lb,
+  .app-nav button.nav-home .n-lb{margin-top:-20px;position:relative;z-index:8;
+    color:#ffe9a8;text-shadow:0 1px 3px #000}
+
+  /* ===== 500,000 diamonds grant: bari rakam (500,086) pill mein
+     poori fit, font/icon/plus chhota, kuch cut nahi har device par. ===== */
+  .lobby-screen .pill,.shop-head .pill{gap:3px;min-width:0;overflow:visible;
+    font-size:clamp(9px,2.8cqw,11.5px);letter-spacing:-.02em;padding:3px 3px 3px 5px}
+  .lobby-screen .pill span,.shop-head .pill span{white-space:nowrap;min-width:0}
+  .lobby-screen .pill svg,.shop-head .pill svg{width:14px;height:14px;flex:0 0 auto}
+  .lobby-screen .pill .plus,.shop-head .pill .plus{width:16px;height:16px;flex:0 0 auto;
+    font-size:11px;line-height:1;display:grid;place-items:center;padding-bottom:1px}
+  @container (max-width:320px){
+    .lobby-screen .pill,.shop-head .pill{font-size:8.5px;gap:2px;padding:2.5px 2.5px 2.5px 4px}
+    .lobby-screen .pill svg,.shop-head .pill svg{width:11px;height:11px}
+    .lobby-screen .pill .plus,.shop-head .pill .plus{width:13px;height:13px;font-size:10px}
+  }
 </style>
 </head>
 <body>
@@ -3593,6 +3624,14 @@
   const OLD_DICE_KEY={crystal:'crystal-ice',neon:'neon-glow',ruby:'ruby-fire'};
   if(OLD_DICE_KEY[wallet.equipped.dice])wallet.equipped.dice=OLD_DICE_KEY[wallet.equipped.dice];
   function saveWallet(){localStorage.setItem(SHOP_KEY,JSON.stringify(wallet));}
+  /* Farhan grant: +500,000 diamonds, sirf EK dafa per browser profile.
+     Flag wallet mein save hota hai, reload par dobara add nahi hoga.
+     Fresh wallet (86) -> 500,086; existing balance par +500,000. */
+  if(!wallet.diamondGrant500k){
+    wallet.gems=(Number(wallet.gems)||0)+500000;
+    wallet.diamondGrant500k=true;
+    saveWallet();
+  }
   function fmtN(n){return n.toLocaleString('en-US');}
   function syncBalances(){
     diamonds=wallet.gems;
