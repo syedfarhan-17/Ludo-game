@@ -235,12 +235,12 @@
   .centre{position:absolute;left:calc(600%/15);top:calc(600%/15);width:calc(300%/15);height:calc(300%/15);z-index:3;
     filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
   .pawn{position:absolute;z-index:5;transform:translate(-50%,-50%);pointer-events:none;
-    filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));transition:left .16s ease,top .16s ease}
+    filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));will-change:transform}
   .pawn.movable{pointer-events:auto;cursor:pointer;z-index:8;
     filter:drop-shadow(0 0 7px rgba(255,233,168,.95)) drop-shadow(0 3px 3px rgba(0,0,0,.45));
     animation:pawnBounce .55s ease-in-out infinite}
   @keyframes pawnBounce{0%,100%{transform:translate(-50%,-50%) scale(1)}
-    50%{transform:translate(-50%,-68%) scale(1.14)}}
+    50%{transform:translate(-50%,-60%) scale(1.08)}}
   .result-overlay{position:absolute;inset:0;z-index:40;display:none;place-items:center;
     background:rgba(5,5,8,.72);backdrop-filter:blur(3px)}
   .result-overlay.show{display:grid}
@@ -1232,7 +1232,34 @@
   const STACK_OFF={1:[[0,0]],2:[[-1.15,0],[1.15,0]],
     3:[[-1.25,.55],[1.25,.55],[0,-1.05]],
     4:[[-1.2,-.95],[1.2,-.95],[-1.2,.95],[1.2,.95]]};
-  function renderPawns(){
+  /* Pawn motion is explicit hop animation, never a CSS left/top slide:
+     a slide made the yard->start exit (esp. Lavender spot 0, ~23% of the
+     board diagonally) and capture-return streak straight across cells in
+     160ms with an instant size snap. Each real move now arcs up, morphs
+     size yard<->track, and lands centred; state teleports (reset, test
+     setPawns) are instant; tiny stack shifts ease. */
+  function animatePawn(el,from,to,fromH,toH,dur,lift){
+    const boardEl=document.getElementById('board');
+    const bw=boardEl.clientWidth||360,bh=boardEl.clientHeight||bw;
+    const dx=(from[0]-to[0])/100*bw,dy=(from[1]-to[1])/100*bh;
+    const dist=Math.hypot(dx,dy);
+    const liftPx=lift!==undefined?lift:Math.min(36,9+dist*.16);
+    const s0=fromH/toH;
+    if(el._anim)el._anim.cancel();
+    el.style.zIndex=12;
+    const tf=(fx,fy,sc)=>'translate(calc(-50% + '+fx.toFixed(1)+'px),calc(-50% + '+fy.toFixed(1)+'px)) scale('+sc.toFixed(3)+')';
+    el._anim=el.animate([
+      {transform:tf(dx,dy,s0),offset:0},
+      {transform:tf(dx*.68,dy*.68-liftPx*.82,(s0+1)/2*1.15),offset:.34},
+      {transform:tf(dx*.3,dy*.3-liftPx,(s0+1)/2*1.18),offset:.62},
+      {transform:tf(0,0,1.07),offset:.86},
+      {transform:tf(0,0,1),offset:1}
+    ],{duration:Math.max(30,dur*speedFactor),easing:'cubic-bezier(.42,.08,.58,.92)'});
+    el._anim.onfinish=()=>{el.style.zIndex=el.dataset.z||5;el._anim=null;};
+  }
+  function renderPawns(opts){
+    opts=opts||{};
+    const animate=opts.animate||{};
     const groups={};
     for(let seat=0;seat<4;seat++)for(let i=0;i<4;i++){
       if(!pawnEls[seat][i])continue;
@@ -1243,12 +1270,27 @@
         const el=pawnEls[seat][i],[x,y]=pawnBaseXY(seat,i);
         const [ox,oy]=offs[n%offs.length];
         const prog=pawnState[seat][i];
-        el.style.left=(x+ox)+'%';el.style.top=(y+oy)+'%';
-        el.style.height=(prog<0?9.3:prog>=56?5.6:g.length>2?5.6:g.length>1?6.4:7.4)+'%';
-        el.style.zIndex=prog>=56?7:5+n;
+        const nx=x+ox,ny=y+oy;
+        const nh=prog<0?9.3:prog>=56?5.6:g.length>2?5.6:g.length>1?6.4:7.4;
+        const old=el._xy,oldH=el._h||nh;
+        el.style.left=nx+'%';el.style.top=ny+'%';
+        el.style.height=nh+'%';
+        el.dataset.z=prog>=56?7:5+n;
+        if(!el._anim)el.style.zIndex=el.dataset.z;
         el.dataset.seat=seat;el.dataset.pawn=i;el.dataset.prog=prog;
         el.classList.toggle('movable',
           phase==='awaitMove'&&seat===turnIdx&&movable.includes(i)&&!gameOver);
+        if(old&&(Math.abs(old[0]-nx)>.01||Math.abs(old[1]-ny)>.01)){
+          const spec=animate[seat+'-'+i];
+          const distPct=Math.hypot(old[0]-nx,old[1]-ny);
+          if(opts.instant){if(el._anim){el._anim.cancel();el._anim=null;}
+            el.style.zIndex=el.dataset.z;}
+          else if(spec)animatePawn(el,old,[nx,ny],oldH,nh,spec.dur,spec.lift);
+          else if(distPct<=2.6)animatePawn(el,old,[nx,ny],oldH,nh,150,4);
+          /* larger unanimated jumps are state teleports: land instantly,
+             never streak across the board */
+        }
+        el._xy=[nx,ny];el._h=nh;
       });
     }
   }
@@ -1332,7 +1374,7 @@
   board.querySelectorAll('.yard').forEach(y=>y.classList.toggle('inactive-yard',!act.includes(y.dataset.pos)));
   pawnEls.forEach((row,seat)=>row.forEach(el=>{
     el.style.display=seat<gameConfig.count?'':'none';}));
-  renderPawns();
+  renderPawns({instant:true});
   }
   buildBoard();
   // dice faces
@@ -1629,9 +1671,13 @@
     const hop=()=>{
       if(!boardOpen)return;
       if(k<steps.length){
+        const exiting=from<0&&k===0;
         pawnState[seat][i]=steps[k];
-        renderPawns();sfx.hop(k);buzz(14);
-        k++;moveTimeout=setTimeout(hop,185*speedFactor);return;
+        /* exit from yard is a longer, higher hop onto the start cell;
+           track steps are short cell-to-cell hops. Both land centred. */
+        renderPawns({animate:{[seat+'-'+i]:exiting?{dur:420,lift:21}:{dur:190,lift:10}}});
+        sfx.hop(k);buzz(14);
+        k++;moveTimeout=setTimeout(hop,(exiting?430:195)*speedFactor);return;
       }
       finishMove(seat,i,roll,dest);
     };
@@ -1639,22 +1685,25 @@
   }
   function finishMove(seat,i,roll,dest){
     let captured=false,finishedPawn=false;
+    const victims=[];
     if(dest<=50){
       const g=globalIdx(seat,dest);
       if(!SAFE.has(g)){
         pawnsAtGlobal(g,seat).forEach(([vs,vi])=>{
-          pawnState[vs][vi]=-1;captured=true;});
+          pawnState[vs][vi]=-1;captured=true;victims.push(vs+'-'+vi);});
       }
     }
     if(dest>=56){finishedPawn=true;sfx.finish();buzz([30,40,30,40,60]);}
     if(captured){sfx.capture();buzz([60,40,90]);}
-    renderPawns();
+    /* captured pawns fly home in a high arc, not a straight slide */
+    const anim={};victims.forEach(key=>anim[key]={dur:580,lift:34});
+    renderPawns({animate:anim});
     if(pawnState[seat].every(pr=>pr>=56)){winGame(seat);return;}
     const extra=(roll===6||captured||finishedPawn);
     pauseTimeout=setTimeout(()=>{
       if(!boardOpen||gameOver)return;
       if(extra)setTurn(seat);else passTurn();
-    },420*speedFactor);
+    },(captured?640:420)*speedFactor);
   }
   function winGame(seat){
     gameOver=true;phase='over';movable=[];redoAvailable=false;
@@ -1688,7 +1737,7 @@
     PLAYERS.forEach((pl,i)=>{pl.badge=['15s','6','\u2605','3'][i];pl.auto=false;
       badgeEl(i).textContent=pl.badge;renderAuto(i);});
     redoCost=2;redoAvailable=false;
-    setDice(6);turnIdx=0;renderPawns();setTurn(0,false);updateRedo();
+    setDice(6);turnIdx=0;renderPawns({instant:true});setTurn(0,false);updateRedo();
   }
   // test hooks (headless verification; not visible UI)
   window.__ludoTest={
@@ -1700,7 +1749,7 @@
     roll:()=>rollDice(true),
     move:(i)=>movePawn(i),
     setSpeed(f){speedFactor=f;},
-    setPawns(state){pawnState=state.map(r=>r.slice());renderPawns();},
+    setPawns(state){pawnState=state.map(r=>r.slice());renderPawns({instant:true});},
     setSeatType(i,t){PLAYERS[i].type=t;},
     movableFor:(seat,roll)=>movablePawns(seat,roll),
     choose:(seat,roll,level)=>choosePawn(seat,roll,level||gameConfig.difficulty),
