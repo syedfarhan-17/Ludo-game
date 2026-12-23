@@ -1391,6 +1391,54 @@
   .phone[data-board="emerald"] .board-wrap{background:linear-gradient(145deg,#d8ffd8 0%,#35d465 24%,#0d6b32 52%,#7ee787 76%,#06351f 100%);box-shadow:0 18px 42px rgba(0,0,0,.7),0 0 40px rgba(53,212,101,.5)}
   .phone[data-board="sapphire"] .board-wrap{background:linear-gradient(145deg,#d6f2ff 0%,#4aa8e8 24%,#0b3d91 52%,#7dd8ff 76%,#062a66 100%);box-shadow:0 18px 42px rgba(0,0,0,.7),0 0 40px rgba(74,168,232,.55)}
   .phone[data-board="rose"] .board-wrap{background:linear-gradient(145deg,#ffe3f0 0%,#f0a8c8 24%,#b8568a 52%,#ffd0e4 76%,#7a2f56 100%);box-shadow:0 18px 42px rgba(0,0,0,.7),0 0 40px rgba(240,168,200,.5)}
+
+  /* ===== Scene-cut fix (Farhan: "seen cut hai buttons ky") =====
+     Audit: button rects viewport ke andar thay, lekin scene kinaron se
+     chipka hua tha — phone frame 100dvh flush, nav labels bilkul
+     bottom edge par, board name-pills column edge ko chhoote thay,
+     shop tab/nav icons crop hotay thay, CLAIM card edge par overlap.
+     Ab poora scene inset hai, har button ke gird safe margin hai,
+     koi button/label/icon kinare se cut nahi lagta. */
+  body{padding:8px}
+  .phone{width:min(430px,calc(100vw - 16px));
+    height:min(932px,calc(100dvh - 16px));border-radius:34px;
+    border:2.5px solid rgba(201,162,39,.85);
+    box-shadow:0 0 0 5px rgba(10,8,4,.9),0 24px 70px rgba(0,0,0,.75),
+      0 0 54px rgba(201,162,39,.16)}
+  @media(min-width:520px) and (min-height:700px){
+    .phone{height:min(900px,calc(100dvh - 20px))}
+  }
+  /* Lobby: nav edge se andar, labels ke neeche saans ki jagah */
+  .nav.lobby-nav{width:calc(100% - 20px);margin:0 auto 10px;max-height:none;
+    border-radius:18px;background-size:contain;background-position:center;
+    background-repeat:no-repeat;background-color:#0c0c0f;
+    border:1.5px solid rgba(212,175,55,.55)}
+  .lobby-screen{padding-bottom:clamp(9px,1.5cqh,13px)}
+  .lobby-screen .daily .claim{bottom:7.5%}
+  /* Shop: nav inset, tab icon crop khatam, nav icon poora */
+  .shop-screen{padding-bottom:0}
+  .shop-nav{margin:0 2px 10px;padding:4px 8px 6px;border-radius:18px}
+  .shop-tabs button .t-ic{overflow:visible}
+  .shop-tabs button .t-ic img{max-height:92%;max-width:92%}
+  .shop-nav button .n-ic img{border-radius:12px;max-width:96%}
+  .shop-grid{padding-bottom:0;scroll-padding-bottom:0}
+  /* Selection: START edge se door */
+  .select-screen{padding-bottom:calc(clamp(12px,2cqh,16px) + env(safe-area-inset-bottom))}
+  /* Board: name-pills/chat/emoji edge se andar */
+  .board-screen{padding-left:10px;padding-right:10px;
+    padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .corner-player.tl,.corner-player.bl{left:5px}
+  .corner-player.tr,.corner-player.br{right:5px}
+  .corner-player .badge{right:-6px}
+  .you-actions{max-width:calc(100vw - 24px)}
+  /* short heights: hero/cards/play thore aur chhotay taake
+     inset ke baad bhi sab fit rahe, kuch squeeze/cut na ho */
+  @media(max-height:760px){
+    .lobby-hero-art{width:min(100%,45cqh)}
+    .lobby-screen .card,.lobby-screen .daily{width:min(100%,24.5cqh)}
+    .lobby-screen .play{width:min(92%,340px,54cqh)}
+    .nav.lobby-nav{width:min(calc(100% - 20px),54cqh)}
+  }
 </style>
 </head>
 <body>
