@@ -1567,6 +1567,87 @@
     .shop-head .pill svg{width:13px;height:13px}
     .shop-head .pill .plus{width:15px;height:15px;font-size:11px}
   }
+
+  /* ===== Farhan screenshot fix: scene bahir ja raha tha =====
+     Mobile browser mein 100dvh asal visible height se bara ho sakta
+     hai (URL bar), frame centre ho kar upar se cut jata tha — Shop
+     header tabs ke oopar ghayab. Ab frame 100svh (small viewport,
+     hamesha visible) se bandha hai, har taraf margin ke saath.
+     EQUIPPED/price pill bhi andar fit: chhota font, price flex,
+     purani price compact (8K) taake BUY se overlap na ho. */
+  html,body{height:100dvh;height:100svh}
+  body{min-height:100dvh;min-height:100svh;padding:10px;overflow:hidden}
+  .phone{width:min(92vw,390px,calc((100dvh - 20px)*0.46));
+    width:min(92vw,390px,calc((100svh - 20px)*0.46));
+    height:min(844px,calc(100dvh - 20px));
+    height:min(844px,calc(100svh - 20px));
+    max-height:calc(100dvh - 20px);max-height:calc(100svh - 20px)}
+  .screen,.shop-screen,.select-screen,.board-screen{flex:1 1 auto;min-height:0}
+  .lobby-screen .topbar,.sel-head,.b-top,.shop-head{flex:0 0 auto}
+  .lobby-screen{padding-top:10px}
+  .select-screen{padding-top:10px}
+  .board-screen{padding-top:10px}
+  /* Shop: header hamesha frame ke andar, sab thora compact */
+  .shop-screen{padding-top:10px;gap:clamp(3px,.65cqh,5px)}
+  .shop-head{min-width:0}
+  .shop-logo-img{height:clamp(24px,7.8cqw,34px)}
+  .shop-title{font-size:clamp(15px,4.8cqw,21px)}
+  .shop-head .pill{min-width:0;font-size:clamp(9px,2.7cqw,11px)}
+  .shop-head .pill span{white-space:nowrap}
+  .shop-tabs button .t-ic{height:clamp(16px,5.4cqw,22px)}
+  .shop-banner{width:min(90%,30cqh,calc(100% - 14px))}
+  .shop-card .card-row{gap:5px}
+  .shop-card .price-pill{flex:1 1 0;min-width:0;gap:3px;padding:2px 4px;
+    font-size:clamp(8.5px,2.7cqw,11.5px);overflow:hidden}
+  .shop-card .price-pill s{font-size:.78em}
+  .shop-card .buy-btn{flex:0 0 44%;min-width:0;padding-inline:2px;
+    letter-spacing:.02em;font-size:clamp(9px,2.9cqw,12px);overflow:hidden}
+  .shop-card .buy-btn.equipped{font-size:clamp(8.5px,2.65cqw,11px);letter-spacing:0}
+  .shop-pop .price-pill{font-size:clamp(10px,3.2cqw,13px)}
+  .shop-pop .buy-btn{flex:0 0 auto;font-size:clamp(11px,3.4cqw,14px)}
+  .shop-pop .buy-btn.equipped{font-size:clamp(10px,3.1cqw,13px);letter-spacing:.02em}
+  /* Loading row bhi kinaron se cut hoti thi */
+  .loading-screen{padding-left:16px;padding-right:16px}
+  .loading-row{width:min(320px,100%);gap:8px}
+  .loading-label{font-size:11px;letter-spacing:.8px;flex:0 0 auto}
+  .loading-bar{flex:1 1 auto;min-width:0}
+  .loading-pct{font-size:11px;min-width:34px;flex:0 0 auto}
+  .loading-art img{width:min(68cqw,280px)}
+
+  /* chhoti height par frame itna patla na ho ke card text squeeze ho:
+     mobile ratio .50, desktop short height par .46 hi rahe */
+  .phone{width:min(92vw,390px,calc((100dvh - 20px)*0.50));
+    width:min(92vw,390px,calc((100svh - 20px)*0.50))}
+  @media(min-width:520px){
+    .phone{width:min(92vw,390px,calc((100dvh - 20px)*0.46));
+      width:min(92vw,390px,calc((100svh - 20px)*0.46))}
+  }
+  @container (max-width:300px){
+    .shop-card h3{font-size:10.5px}
+    .shop-card .card-row{padding:0 4px;gap:4px}
+    .shop-card .price-pill{font-size:8px;gap:2px;padding:2px 3px}
+    .shop-card .buy-btn{flex-basis:46%;font-size:8.5px}
+    .shop-card .buy-btn.equipped{font-size:7.5px;letter-spacing:-.03em}
+    .shop-head .pill{font-size:8.5px}
+    .shop-title{font-size:14px}
+    .shop-logo-img{height:23px}
+  }
+
+  /* banner overlay exact baked-art position par, warna BUY double */
+  .shop-banner .buy-btn{right:2.2%;width:25.6%}
+  .shop-banner .price-pill{left:49.2%;width:23.4%}
+  .shop-banner .buy-btn{font-size:clamp(9px,3cqw,14px);letter-spacing:.06em}
+  .shop-banner .price-pill{font-size:clamp(9px,2.9cqw,13px)}
+
+  /* banner art mein 499/BUY baked hai: overlay sirf click area,
+     warna double text. OWNED state par solid button dikhta hai. */
+  .shop-banner .b-row{bottom:3.5%;height:16%}
+  .shop-banner .price-pill{opacity:0;pointer-events:none}
+  .shop-banner .buy-btn{right:3.5%;width:27%;background:transparent;
+    border-color:transparent;outline:none;box-shadow:none;color:transparent}
+  .shop-banner .buy-btn.owned{background:linear-gradient(180deg,#4a4a52,#23232b);
+    color:#ffe9a8;border-color:#d4af37;outline:1.5px solid rgba(212,175,55,.5);
+    outline-offset:-5px;font-size:clamp(8.5px,2.8cqw,12px);letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -3149,7 +3230,7 @@
   function priceHTML(it){
     if(it.cur==='money')return it.price;
     const ic=it.cur==='gems'?'\u{1F48E}':'\u{1FA99}';
-    const old=it.deal&&typeof it.price==='number'?'<s>'+fmtN(it.price)+'</s> ':'';
+    const old=it.deal&&typeof it.price==='number'?'<s>'+(it.price>=1000?(it.price/1000)+'K':fmtN(it.price))+'</s> ':'';
     return ic+' '+old+fmtN(effPrice(it));
   }
   function isOwned(it){return !!it.equip&&wallet.owned.includes(it.id);}
